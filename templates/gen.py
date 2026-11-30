@@ -56,17 +56,17 @@ def currency_block(d, img, box, name, icon_fn, buy, sell):
     x0, y0, x1, y1 = box
     cw = x1 - x0
     # name row (right aligned icon + name)
-    icon_fn(d, x1 - 34, y0 + 30, 24)
-    text(d, (x1 - 72, y0 + 30), name, 34, "ExtraBold", fill=WHITE, anchor="rm")
+    icon_fn(d, x1 - 34, y0 + 32, 24)
+    text(d, (x1 - 72, y0 + 32), name, 34, "ExtraBold", fill=WHITE, anchor="rm")
     # divider
-    d.line([x0 + 20, y0 + 66, x1 - 20, y0 + 66], fill=(255, 255, 255, 40), width=2)
+    d.line([x0 + 20, y0 + 70, x1 - 20, y0 + 70], fill=(255, 255, 255, 40), width=2)
     # columns: بيع on left, شراء on right (RTL reading)
-    col_y = y0 + 84
+    col_y = y0 + 92
     half = cw // 2
     for i, (lbl, val, col) in enumerate((("شراء", buy, GREEN_BR), ("بيع", sell, GOLD))):
         cx = x1 - half // 2 - i * half
         text(d, (cx, col_y), lbl, 26, "SemiBold", fill=MUTED, anchor="mm")
-        text(d, (cx, col_y + 52), val, 56, "Black", fill=col, anchor="mm")
+        text(d, (cx, col_y + 50), val, 52, "Black", fill=col, anchor="mm")
 
 
 def city_card(img, box, city, usd, sar):
@@ -79,8 +79,8 @@ def city_card(img, box, city, usd, sar):
     text(d, ((x0 + x1)//2, y0 + 2), city, 36, "Black", fill=NAVY_DEEP, anchor="mm")
     inner = (x0 + 18, y0 + 42, x1 - 18, y1 - 18)
     mid = (inner[1] + inner[3]) // 2
-    currency_block(d, img, (inner[0], inner[1], inner[2], mid), "دولار أمريكي", icon_dollar, usd[0], usd[1])
-    currency_block(d, img, (inner[0], mid + 8, inner[2], inner[3]), "ريال سعودي", icon_riyal, sar[0], sar[1])
+    currency_block(d, img, (inner[0], inner[1], inner[2], mid - 8), "دولار أمريكي", icon_dollar, usd[0], usd[1])
+    currency_block(d, img, (inner[0], mid + 16, inner[2], inner[3]), "ريال سعودي", icon_riyal, sar[0], sar[1])
 
 
 def gold_strip(img, w, y, h=150):
@@ -115,13 +115,13 @@ def t1_daily():
     d = ImageDraw.Draw(img)
     header_strip(img, w, "نشرة ريالكم اليومية", "أسعار الصرف والذهب")
     text(d, (MARGIN, MARGIN + 40), DATE_LINE, 28, "SemiBold", fill=MUTED, anchor="lm")
-    hook_pill(img, w, 250, HOOK)
+    hook_pill(img, w, 232, HOOK)
     cw = (w - 2*MARGIN - 28) // 2
-    top = 356
+    top = 340
     ch = 440
     city_card(img, (w - MARGIN - cw, top, w - MARGIN, top + ch), "صنعاء", USD["sanaa"], SAR["sanaa"])
     city_card(img, (MARGIN, top, MARGIN + cw, top + ch), "عدن", USD["aden"], SAR["aden"])
-    gold_strip(img, w, top + ch + 40)
+    gold_strip(img, w, top + ch + 50, h=140)
     footer_bar(img, w, h)
     img.convert("RGB").save(f"{OUT}/t1_daily_square.png")
     return img
@@ -132,23 +132,23 @@ def t2_story():
     img = bg_navy(w, h, glow_xy=(w//2, 300))
     d = ImageDraw.Draw(img)
     # centered big logo
-    logo_chip(img, w//2, 190, d=200)
-    text(d, (w//2, 330), "نشرة ريالكم اليومية", 68, "Black", fill=WHITE, anchor="mm")
-    text(d, (w//2, 396), "أسعار الصرف والذهب في اليمن", 38, "SemiBold", fill=GOLD_SOFT, anchor="mm")
-    text(d, (w//2, 452), DATE_LINE, 28, "SemiBold", fill=MUTED, anchor="mm")
-    hook_pill(img, w, 512, HOOK, h=76)
-    top = 640
-    ch = 380
+    logo_chip(img, w//2, 180, d=170)
+    text(d, (w//2, 306), "نشرة ريالكم اليومية", 68, "Black", fill=WHITE, anchor="mm")
+    text(d, (w//2, 370), "أسعار الصرف والذهب في اليمن", 38, "SemiBold", fill=GOLD_SOFT, anchor="mm")
+    text(d, (w//2, 424), DATE_LINE, 28, "SemiBold", fill=MUTED, anchor="mm")
+    hook_pill(img, w, 484, HOOK, h=76)
+    top = 616
+    ch = 420
     city_card(img, (MARGIN, top, w - MARGIN, top + ch), "صنعاء", USD["sanaa"], SAR["sanaa"])
     city_card(img, (MARGIN, top + ch + 56, w - MARGIN, top + 2*ch + 56), "عدن", USD["aden"], SAR["aden"])
-    gold_strip(img, w, top + 2*ch + 116, h=160)
-    # follow CTA
-    y = top + 2*ch + 116 + 160 + 56
+    gold_strip(img, w, top + 2*ch + 112, h=136)
+    # disclaimer right under the gold strip, then CTA owns the bottom
+    text(d, (w//2, top + 2*ch + 112 + 136 + 36), "جميع الأسعار استرشادية", 24, "SemiBold", fill=MUTED, anchor="mm")
+    y = top + 2*ch + 112 + 136 + 76
     text(d, (w//2, y), "تابع النشرة يومياً", 40, "ExtraBold", fill=WHITE, anchor="mm")
     pw = 430
-    gold_pill(img, (w//2 - pw//2, y + 36, w//2 + pw//2, y + 112))
-    text(d, (w//2, y + 74), "t.me/riyalkum", 44, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
-    text(d, (w//2, h - 34), "جميع الأسعار استرشادية", 26, "SemiBold", fill=MUTED, anchor="mm")
+    gold_pill(img, (w//2 - pw//2, y + 38, w//2 + pw//2, y + 38 + 74))
+    text(d, (w//2, y + 38 + 37), "t.me/riyalkum", 44, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
     img.convert("RGB").save(f"{OUT}/t2_story.png")
     return img
 
@@ -165,20 +165,20 @@ def t3_gold():
     text(d, (w//2, cy), "الأونصة عالمياً", 40, "SemiBold", fill=GOLD_SOFT, anchor="mm")
     text(d, (w//2, cy + 96), "$" + OUNCE, 120, "Black", fill=GOLD, anchor="mm", direction="ltr")
     # local rows card
-    box = (MARGIN, 640, w - MARGIN, 940)
+    box = (MARGIN, 660, w - MARGIN, 966)
     shadow_rrect(img, box, 28, NAVY_CARD)
     d = ImageDraw.Draw(img)
-    text(d, (w - MARGIN - 36, 700), "سعر الجرام محلياً", 38, "ExtraBold", fill=WHITE, anchor="rm")
-    d.line([MARGIN + 36, 750, w - MARGIN - 36, 750], fill=(255, 255, 255, 40), width=2)
+    text(d, (w - MARGIN - 36, 716), "سعر الجرام محلياً", 38, "ExtraBold", fill=WHITE, anchor="rm")
+    d.line([MARGIN + 36, 764, w - MARGIN - 36, 764], fill=(255, 255, 255, 40), width=2)
     # header row: cities
     cx_aden = MARGIN + 330
     cx_sanaa = MARGIN + 140
-    text(d, (cx_aden, 790), "عدن", 30, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
-    text(d, (cx_sanaa, 790), "صنعاء", 30, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
-    d.line([MARGIN + 235, 780, MARGIN + 235, 920], fill=(255, 255, 255, 40), width=2)
+    text(d, (cx_aden, 812), "عدن", 30, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
+    text(d, (cx_sanaa, 812), "صنعاء", 30, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
+    d.line([MARGIN + 235, 800, MARGIN + 235, 946], fill=(255, 255, 255, 40), width=2)
     rows = [("عيار 21", G21, GOLD), ("عيار 18", G18, SILVER)]
     for i, (lbl, data, col) in enumerate(rows):
-        y = 850 + i * 52
+        y = 866 + i * 60
         d.ellipse([w - MARGIN - 52, y - 14, w - MARGIN - 24, y + 14], fill=col)
         text(d, (w - MARGIN - 70, y), lbl, 34, "ExtraBold", fill=WHITE, anchor="rm")
         text(d, (cx_aden, y), data["aden"], 40, "Black", fill=GOLD, anchor="mm")
@@ -210,10 +210,10 @@ def t4_question():
         text(d, (x + bw//2, y + 140), lbl, 40, "Black", fill=col, anchor="mm")
         x -= bw + gap
     # CTA
-    text(d, (w//2, 872), "صوّت الآن وشوف توقع الناس", 40, "ExtraBold", fill=WHITE, anchor="mm")
+    text(d, (w//2, 856), "صوّت الآن وشوف توقع الناس", 40, "ExtraBold", fill=WHITE, anchor="mm")
     pw = 430
-    gold_pill(img, (w//2 - pw//2, 910, w//2 + pw//2, 986))
-    text(d, (w//2, 948), "t.me/riyalkum", 42, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
+    gold_pill(img, (w//2 - pw//2, 894, w//2 + pw//2, 968))
+    text(d, (w//2, 931), "t.me/riyalkum", 42, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
     footer_bar(img, w, h, note="تفاعل معنا يومياً")
     img.convert("RGB").save(f"{OUT}/t4_question.png")
     return img
@@ -256,32 +256,32 @@ def t6_contest():
     header_strip(img, w, "مسابقة ريالكم", "جوائز قيمة للأوائل")
     text(d, (w//2, 268), "ادعُ أصدقاءك… واكسب معنا", 58, "Black", fill=WHITE, anchor="mm")
     # medals
-    cy = 450
+    cy = 442
     icon_medal(img, w//2, cy, 92, GOLD, label="1")
     icon_medal(img, w//2 - 250, cy + 30, 72, SILVER, label="2")
     icon_medal(img, w//2 + 250, cy + 30, 72, BRONZE, label="3")
-    text(d, (w//2, cy + 128), "جائزة المركز الأول", 30, "ExtraBold", fill=GOLD, anchor="mm")
-    text(d, (w//2 - 250, cy + 140), "جائزة ثانية", 26, "ExtraBold", fill=SILVER, anchor="mm")
-    text(d, (w//2 + 250, cy + 140), "جائزة ثالثة", 26, "ExtraBold", fill=BRONZE, anchor="mm")
+    text(d, (w//2, cy + 122), "جائزة المركز الأول", 30, "ExtraBold", fill=GOLD, anchor="mm")
+    text(d, (w//2 - 250, cy + 134), "جائزة ثانية", 26, "ExtraBold", fill=SILVER, anchor="mm")
+    text(d, (w//2 + 250, cy + 134), "جائزة ثالثة", 26, "ExtraBold", fill=BRONZE, anchor="mm")
     # steps (numbered pills, GFX-style)
     steps = [
         "خذ رابط الدعوة الخاص بك من البوت",
         "شاركه مع أصدقائك ومجموعاتك",
         "كل مشترك عن طريقك = نقطة… والأوائل يفوزون",
     ]
-    y = 618
+    y = 606
     for i, s in enumerate(steps, 1):
-        box = (MARGIN, y, w - MARGIN, y + 84)
-        shadow_rrect(img, box, 42, NAVY_CARD)
+        box = (MARGIN, y, w - MARGIN, y + 82)
+        shadow_rrect(img, box, 41, NAVY_CARD)
         # numbered gold pill at right
         px = w - MARGIN - 42
         d = ImageDraw.Draw(img)
-        d.ellipse([px - 31, y + 42 - 31, px + 31, y + 42 + 31], fill=GOLD)
-        text(d, (px, y + 39), str(i), 37, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
-        text(d, (px - 50, y + 42), s, 30, "ExtraBold", fill=WHITE, anchor="rm")
-        y += 103
+        d.ellipse([px - 31, y + 41 - 31, px + 31, y + 41 + 31], fill=GOLD)
+        text(d, (px, y + 38), str(i), 37, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
+        text(d, (px - 50, y + 41), s, 30, "ExtraBold", fill=WHITE, anchor="rm")
+        y += 110
     # CTA line (no pill, footer carries the link)
-    text(d, (w//2, y + 20), "ابدأ الآن · التفاصيل كاملة في القناة", 32, "Black", fill=GOLD, anchor="mm")
+    text(d, (w//2, y + 16), "ابدأ الآن · التفاصيل كاملة في القناة", 32, "Black", fill=GOLD, anchor="mm")
     footer_bar(img, w, h, note="جوائز قيمة بانتظارك")
     img.convert("RGB").save(f"{OUT}/t6_contest.png")
     return img
@@ -301,17 +301,17 @@ def t7_promo():
         ("حاسبة تحويل بين العملات", icon_chart),
         ("تنبيه يومي يوصلك أول بأول", lambda d, cx, cy, r: icon_up(d, cx, cy, r, GOLD)),
     ]
-    y = 452
+    y = 448
     for s, icn in feats:
         box = (MARGIN, y, w - MARGIN, y + 84)
         shadow_rrect(img, box, 42, NAVY_CARD)
         icn(d, w - MARGIN - 52, y + 42, 24)
         text(d, (w - MARGIN - 96, y + 42), s, 32, "ExtraBold", fill=WHITE, anchor="rm")
-        y += 102
-    text(d, (w//2, y + 12), "جرّبه الآن مجاناً على تليجرام", 38, "ExtraBold", fill=WHITE, anchor="mm")
+        y += 100
+    text(d, (w//2, y + 16), "جرّبه الآن مجاناً على تليجرام", 38, "ExtraBold", fill=WHITE, anchor="mm")
     pw = 470
-    gold_pill(img, (w//2 - pw//2, y + 54, w//2 + pw//2, y + 54 + 70))
-    text(d, (w//2, y + 54 + 35), "@riyalkum_bot", 46, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
+    gold_pill(img, (w//2 - pw//2, y + 58, w//2 + pw//2, y + 58 + 66))
+    text(d, (w//2, y + 58 + 33), "@riyalkum_bot", 46, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
     footer_bar(img, w, h, note="قناة ريالكم على تليجرام")
     img.convert("RGB").save(f"{OUT}/t7_promo.png")
     return img
