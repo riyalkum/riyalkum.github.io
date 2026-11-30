@@ -267,8 +267,8 @@ footer{margin:34px 0 0;padding:30px 0 40px;border-top:1px solid rgba(242,185,27,
       <div class="sub">شراء <b id="hSanaaB">533</b> ريال يمني</div><svg class="spark" id="spSanaa" viewBox="0 0 200 46" preserveAspectRatio="none"></svg></div>
     <div class="hcard rv tilt"><div class="lab"><b>الدولار في عدن</b> · بيع</div><div class="big" id="hAden">1,571</div>
       <div class="sub">شراء <b id="hAdenB">1,553</b> ريال يمني</div><svg class="spark" id="spAden" viewBox="0 0 200 46" preserveAspectRatio="none"></svg></div>
-    <div class="hcard gold rv tilt"><div class="lab"><b>ذهب عيار 21 في صنعاء</b> · جرام</div><div class="big" id="hGold">55,200</div>
-      <div class="sub">عدن: <b id="hGoldA">162,100</b> ريال يمني</div></div>
+    <div class="hcard gold rv tilt"><div class="lab"><b>ذهب عيار 21 في صنعاء</b> · جرام</div><div class="big" id="hGold">55,700</div>
+      <div class="sub">عدن: <b id="hGoldA">163,600</b> ريال يمني</div></div>
   </div>
 
   <main>
@@ -352,13 +352,7 @@ footer{margin:34px 0 0;padding:30px 0 40px;border-top:1px solid rgba(242,185,27,
 </div>
 
 <script>
-const FALLBACK = {
-  "date":"2026-11-29","updated_at":"2026-11-29T17:40:00+03:00",
-  "sanaa":{"usd":{"buy":533,"sell":535},"sar":{"buy":139.70,"sell":140.10}},
-  "aden":{"usd":{"buy":1553,"sell":1571},"sar":{"buy":410,"sell":413}},
-  "gold":{"oz_usd":3668.5,"aden":{"k21":162100,"k18":139000},"sanaa":{"k21":55200,"k18":47300},"unit":"yer_per_gram"},
-  "aden_label":"نشرة الأحد","movement":"","note":"أسعار استرشادية من السوق الموازي، قد تختلف من صراف لآخر."
-};
+const FALLBACK = {"date": "2026-11-30", "updated_at": "2026-11-30T07:58:00+03:00", "sanaa": {"usd": {"buy": 533, "sell": 535, "range": null}, "sar": {"buy": 139.7, "sell": 140.1, "range": null}}, "aden": {"usd": {"buy": 1553, "sell": 1571, "range": null}, "sar": {"buy": 410, "sell": 413, "range": null}}, "gold": {"oz_usd": 3701.07, "aden": {"k21": 163600.0, "k18": 140200.0}, "sanaa": {"k21": 55700.0, "k18": 47700.0}, "unit": "yer_per_gram"}, "aden_label": "إغلاق الأحد", "sanaa_label": "", "movement": "استقرار في المدينتين؛ الذهب العالمي ارتفع نحو 1.4% منذ صباح أمس", "note": "أسعار استرشادية من السوق الموازي، قد تختلف من صراف لآخر.", "hook": "جرام الذهب عيار 21 في صنعاء: 55,700 ريال"};
 const $ = id => document.getElementById(id);
 let RATES = null;
 function fmt(v, range){
@@ -370,8 +364,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(el, target, text){
   if (reduce || typeof target !== 'number'){ el.textContent = text; return; }
   const dec = Number.isInteger(target) ? 0 : 2, t0 = performance.now(), dur = 1100;
+  const from = parseFloat((el.textContent||'').replace(/,/g,'')); if (!isFinite(from) || from === target){ el.textContent = text; return; }
   (function step(t){
-    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3), val = target*e;
+    const p = Math.min(1,(t-t0)/dur), e = 1-Math.pow(1-p,3), val = from+(target-from)*e;
     el.textContent = val.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
     if (p<1) requestAnimationFrame(step); else el.textContent = text;
   })(t0);

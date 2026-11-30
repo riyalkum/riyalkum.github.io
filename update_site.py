@@ -30,6 +30,15 @@ html = setid(html, 'goldOz', fmt(g['oz_usd']) if g.get('oz_usd') else '—')
 for city, c in (('Sanaa', g['sanaa']), ('Aden', g['aden'])):
     html = setid(html, f'gold{city}21', fmt(c['k21'])); html = setid(html, f'gold{city}18', fmt(c['k18']))
 html = setid(html, 'note', d.get('note', ''))
+# hero cards (static no-JS / crawler text) must match the same dated feed as the tables
+html = setid(html, 'hSanaa', fmt(s['usd']['sell'], s['usd'].get('range'))); html = setid(html, 'hSanaaB', fmt(s['usd']['buy'], s['usd'].get('range')))
+html = setid(html, 'hAden', fmt(a['usd']['sell'], a['usd'].get('range')));  html = setid(html, 'hAdenB', fmt(a['usd']['buy'], a['usd'].get('range')))
+html = setid(html, 'hGold', fmt(g['sanaa']['k21'])); html = setid(html, 'hGoldA', fmt(g['aden']['k21']))
+# JS FALLBACK (used only if rates.json fails to load) is regenerated from the same feed
+_fb = {k: d[k] for k in ('date','updated_at','sanaa','aden','gold','aden_label','sanaa_label','movement','note','hook') if k in d}
+_fbtxt = 'const FALLBACK = ' + json.dumps(_fb, ensure_ascii=False) + ';'
+html = re.sub(r'const FALLBACK = \{.*?\};', lambda m: _fbtxt, html, count=1, flags=re.S)
+
 html = setid(html, 'ticker', d.get('movement', ''))
 html = setid(html, 'sanaaLabel', d.get('sanaa_label', ''))
 html = setid(html, 'adenLabel', d.get('aden_label', ''))
