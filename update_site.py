@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Sync index.html (static, crawlable content), sitemap.xml lastmod and JSON-LD dates with rates.json.
+Run after every rates.json update:  python3 update_site.py
+Only touches: element texts by id, <!--SEO:...--> marked regions, meta description/og:description,
+dateModified in JSON-LD, sitemap lastmod. Safe to run repeatedly."""
+import json, re, datetime, pathlib
+root = pathlib.Path(__file__).parent
+d = json.load(open(root/'rates.json', encoding='utf-8'))
+html = (root/'index.html').read_text(encoding='utf-8')
+
+def fmt(v, rng=None):
+    if v is None: return rng or '—'
+    if isinstance(v, int) or float(v).is_integer(): return f'{int(v):,}'
+    return f'{v:,.2f}'
+def setid(h, i, text):
+    return re.sub(r'(id="%s"[^>]*>)[^<]*(<)' % i, lambda m: m.group(1)+text+m.group(2), h, count=1)
+
+DAYS = ['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+dt = datetime.date.fromisoformat(d['date'])
+date_ar = f'{DAYS[dt.weekday()]} {dt.day} {MONTHS[dt.month-1]} {dt.year}'
+
+s, a, g = d['sanaa'], d['aden'], d['gold']
+html = setid(html, 'datePill', '📅 ' + date_ar)
+for city, c in (('sanaa', s), ('aden', a)):
+    for cur in ('usd', 'sar'):
+        for k, kk in (('Buy', 'buy'), ('Sell', 'sell')):
+            html = setid(html, f'{city}{cur.capitalize()}{k}', fmt(c[cur][kk], c[cur].get('range')))
+html = setid(html, 'goldOz', fmt(g['oz_usd']) if g.get('oz_usd') else '—')
+for city, c in (('Sanaa', g['sanaa']), ('Aden', g['aden'])):
+    html = setid(html, f'gold{city}21', fmt(c['k21'])); html = setid(html, f'gold{city}18', fmt(c['k18']))
+html = setid(html, 'note', d.get('note', ''))
+html = setid(html, 'ticker', d.get('movement', ''))
+html = setid(html, 'sanaaLabel', d.get('sanaa_label', ''))
+html = setid(html, 'adenLabel', d.get('aden_label', ''))
+
+# meta description with today's headline numbers
+desc = (f'سعر الدولار اليوم في اليمن {date_ar}: صنعاء {fmt(s["usd"]["buy"])} شراء / {fmt(s["usd"]["sell"])} بيع، '
+        f'عدن {fmt(a["usd"]["buy"])} شراء / {fmt(a["usd"]["sell"])} بيع. أسعار الصرف والذهب عيار 21 و18 في صنعاء وعدن، تحديث يومي من ريالكم.')
+html = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1)+desc+m.group(2), html, count=1)
+html = re.sub(r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1)+desc+m.group(2), html, count=1)
+html = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")', lambda m: m.group(1)+desc+m.group(2), html, count=1)
+
+# crawlable daily summary text
+summary = (
+ f'<h2>أسعار الصرف والذهب في اليمن اليوم — {date_ar}</h2>\n'
+ f'<p>سعر الدولار اليوم في صنعاء: شراء {fmt(s["usd"]["buy"])} وبيع {fmt(s["usd"]["sell"])} ريال يمني. '
+ f'وفي عدن: شراء {fmt(a["usd"]["buy"])} وبيع {fmt(a["usd"]["sell"])} ريال يمني.</p>\n'
+ f'<p>سعر الريال السعودي في صنعاء: شراء {fmt(s["sar"]["buy"])} وبيع {fmt(s["sar"]["sell"])}. '
+ f'وفي عدن: شراء {fmt(a["sar"]["buy"])} وبيع {fmt(a["sar"]["sell"])} ريال يمني.</p>\n'
+ f'<p>سعر الذهب في اليمن (ريال يمني للجرام): عيار 21 في صنعاء {fmt(g["sanaa"]["k21"])} وفي عدن {fmt(g["aden"]["k21"])}؛ '
+ f'عيار 18 في صنعاء {fmt(g["sanaa"]["k18"])} وفي عدن {fmt(g["aden"]["k18"])}.</p>\n')
+html = re.sub(r'(<!--SEO:SUMMARY-->).*?(<!--/SEO:SUMMARY-->)', lambda m: m.group(1)+'\n'+summary+m.group(2), html, flags=re.S)
+
+# JSON-LD dates
+iso = d.get('updated_at') or d['date']
+html = re.sub(r'("dateModified":\s*")[^"]*(")', lambda m: m.group(1)+iso+m.group(2), html)
+html = re.sub(r'(<title>)[^<]*(</title>)', lambda m: m.group(1)+f'أسعار الصرف في اليمن اليوم {date_ar} | سعر الدولار والذهب – ريالكم'+m.group(2), html, count=1)
+(root/'index.html').write_text(html, encoding='utf-8')
+
+sm = root/'sitemap.xml'
+if sm.exists():
+    t = sm.read_text(encoding='utf-8')
+    t = re.sub(r'(<lastmod>)[^<]*(</lastmod>)', lambda m: m.group(1)+d['date']+m.group(2), t)
+    sm.write_text(t, encoding='utf-8')
+print('synced', d['date'])
