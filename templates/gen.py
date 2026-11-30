@@ -287,6 +287,36 @@ def t6_contest():
     return img
 
 
+# ================= 7. bot promo (evergreen, no rates data needed) =================
+def t7_promo():
+    w = h = 1080
+    img = bg_navy(w, h, glow_xy=(w//2, 300))
+    d = ImageDraw.Draw(img)
+    logo_chip(img, w//2, 186, d=180)
+    text(d, (w//2, 322), "بوت ريالكم", 74, "Black", fill=WHITE, anchor="mm")
+    text(d, (w//2, 388), "كل أسعار الصرف والذهب في جيبك", 38, "SemiBold", fill=GOLD_SOFT, anchor="mm")
+    feats = [
+        ("سعر الدولار والريال السعودي لحظة بلحظة", icon_dollar),
+        ("أسعار الذهب عيار 21 و 18", icon_goldbars),
+        ("حاسبة تحويل بين العملات", icon_chart),
+        ("تنبيه يومي يوصلك أول بأول", lambda d, cx, cy, r: icon_up(d, cx, cy, r, GOLD)),
+    ]
+    y = 452
+    for s, icn in feats:
+        box = (MARGIN, y, w - MARGIN, y + 84)
+        shadow_rrect(img, box, 42, NAVY_CARD)
+        icn(d, w - MARGIN - 52, y + 42, 24)
+        text(d, (w - MARGIN - 96, y + 42), s, 32, "ExtraBold", fill=WHITE, anchor="rm")
+        y += 102
+    text(d, (w//2, y + 12), "جرّبه الآن مجاناً على تليجرام", 38, "ExtraBold", fill=WHITE, anchor="mm")
+    pw = 470
+    gold_pill(img, (w//2 - pw//2, y + 54, w//2 + pw//2, y + 54 + 70))
+    text(d, (w//2, y + 54 + 35), "@riyalkum_bot", 46, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
+    footer_bar(img, w, h, note="قناة ريالكم على تليجرام")
+    img.convert("RGB").save(f"{OUT}/t7_promo.png")
+    return img
+
+
 if __name__ == "__main__":
-    t1_daily(); t2_story(); t3_gold(); t4_question(); t5_compare(); t6_contest()
+    t1_daily(); t2_story(); t3_gold(); t4_question(); t5_compare(); t6_contest(); t7_promo()
     print("done:", os.listdir(OUT))
