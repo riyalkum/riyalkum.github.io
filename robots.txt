@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://riyalkum.github.io/sitemap.xml
+Sitemap: https://riyalkum.netlify.app/sitemap.xml
