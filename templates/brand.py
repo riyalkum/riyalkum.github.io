@@ -5,6 +5,11 @@ import math, os
 BASE = os.path.dirname(os.path.abspath(__file__))
 CAIRO = os.path.join(BASE, "fonts", "Cairo-Bold.ttf")
 LOGO_PATH = "/downloads/image-c29fb967.jpg"
+# fall back to the repo's own logo so the generator is self-contained
+for _cand in (os.environ.get("RIYALKUM_LOGO", ""), LOGO_PATH, os.path.join(BASE, "..", "logo.jpg")):
+    if _cand and os.path.exists(_cand):
+        LOGO_PATH = _cand
+        break
 
 # Brand palette
 NAVY       = (10, 26, 63)      # 0a1a3f

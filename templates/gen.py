@@ -15,6 +15,41 @@ G21 = {"sanaa": "174,500", "aden": "296,800"}
 G18 = {"sanaa": "149,600", "aden": "254,400"}
 OUNCE = "4,182"
 
+# ---- live data: read ../rates.json when present (falls back to placeholders above) ----
+import json, datetime
+_AR_DAYS = ["\u0627\u0644\u0627\u062b\u0646\u064a\u0646","\u0627\u0644\u062b\u0644\u0627\u062b\u0627\u0621","\u0627\u0644\u0623\u0631\u0628\u0639\u0627\u0621","\u0627\u0644\u062e\u0645\u064a\u0633","\u0627\u0644\u062c\u0645\u0639\u0629","\u0627\u0644\u0633\u0628\u062a","\u0627\u0644\u0623\u062d\u062f"]
+_AR_MONTHS = ["\u064a\u0646\u0627\u064a\u0631","\u0641\u0628\u0631\u0627\u064a\u0631","\u0645\u0627\u0631\u0633","\u0623\u0628\u0631\u064a\u0644","\u0645\u0627\u064a\u0648","\u064a\u0648\u0646\u064a\u0648","\u064a\u0648\u0644\u064a\u0648","\u0623\u063a\u0633\u0637\u0633","\u0633\u0628\u062a\u0645\u0628\u0631","\u0623\u0643\u062a\u0648\u0628\u0631","\u0646\u0648\u0641\u0645\u0628\u0631","\u062f\u064a\u0633\u0645\u0628\u0631"]
+def _ar_digits(s):
+    return "".join("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[int(c)] if c.isdigit() else c for c in s)
+def _fmt(n):
+    s = f"{float(n):,.2f}".rstrip("0").rstrip(".")
+    return s
+GAP = "1,036"
+ADEN_USD_SELL = "2,541"
+SANAA_USD_SELL = "1,505"
+RATES_LIVE = False
+try:
+    with open(os.path.join(BASE, "..", "rates.json"), encoding="utf-8") as _f:
+        _R = json.load(_f)
+    USD = {"sanaa": (_fmt(_R["sanaa"]["usd"]["buy"]), _fmt(_R["sanaa"]["usd"]["sell"])),
+           "aden":  (_fmt(_R["aden"]["usd"]["buy"]),  _fmt(_R["aden"]["usd"]["sell"]))}
+    SAR = {"sanaa": (_fmt(_R["sanaa"]["sar"]["buy"]), _fmt(_R["sanaa"]["sar"]["sell"])),
+           "aden":  (_fmt(_R["aden"]["sar"]["buy"]),  _fmt(_R["aden"]["sar"]["sell"]))}
+    G21 = {"sanaa": _fmt(_R["gold"]["sanaa"]["k21"]), "aden": _fmt(_R["gold"]["aden"]["k21"])}
+    G18 = {"sanaa": _fmt(_R["gold"]["sanaa"]["k18"]), "aden": _fmt(_R["gold"]["aden"]["k18"])}
+    OUNCE = _fmt(_R["gold"]["oz_usd"])
+    _d = datetime.date.fromisoformat(_R["date"])
+    DATE_LINE = _ar_digits(f"{_AR_DAYS[_d.weekday()]} {_d.day} {_AR_MONTHS[_d.month-1]} {_d.year}")
+    if _R.get("aden_label") and _AR_DAYS[_d.weekday()] not in _R["aden_label"]:
+        DATE_LINE += " \u00b7 " + _R["aden_label"]
+    GAP = _fmt(_R["aden"]["usd"]["sell"] - _R["sanaa"]["usd"]["sell"])
+    HOOK = f"\u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 \u0635\u0646\u0639\u0627\u0621 \u0648\u0639\u062f\u0646 \u0627\u0644\u064a\u0648\u0645: {GAP} \u0631\u064a\u0627\u0644 \u0644\u0644\u062f\u0648\u0644\u0627\u0631"
+    ADEN_USD_SELL = _fmt(_R["aden"]["usd"]["sell"])
+    SANAA_USD_SELL = _fmt(_R["sanaa"]["usd"]["sell"])
+    RATES_LIVE = True
+except Exception:
+    pass
+
 
 def currency_block(d, img, box, name, icon_fn, buy, sell):
     """one currency section inside a city card: icon+name, then شراء/بيع columns"""
@@ -161,7 +196,7 @@ def t4_question():
     # big question
     text(d, (w//2, 330), "توقّعك؟", 110, "Black", fill=GOLD, anchor="mm")
     text(d, (w//2, 440), "الدولار في عدن نهاية الأسبوع", 52, "ExtraBold", fill=WHITE, anchor="mm")
-    text(d, (w//2, 510), "2,541", 64, "Black", fill=MUTED, anchor="mm", direction="ltr")
+    text(d, (w//2, 510), ADEN_USD_SELL, 64, "Black", fill=MUTED, anchor="mm", direction="ltr")
     # three option pills
     opts = [("يرتفع", GREEN, icon_up), ("يثبت", GOLD, icon_flat), ("يهبط", RED_SOFT, icon_down)]
     bw, bh, gap = 292, 190, 24
@@ -193,13 +228,13 @@ def t5_compare():
     text(d, (w//2, 300), "الفرق بين صنعاء وعدن", 56, "ExtraBold", fill=WHITE, anchor="mm")
     text(d, (w//2, 364), "في سعر الدولار اليوم", 36, "SemiBold", fill=MUTED, anchor="mm")
     # hero number
-    text(d, (w//2, 530), "1,036", 200, "Black", fill=GOLD, anchor="mm", direction="ltr")
+    text(d, (w//2, 530), GAP, 200, "Black", fill=GOLD, anchor="mm", direction="ltr")
     text(d, (w//2, 660), "ريال لكل دولار", 44, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
     # two city chips with arrow
     cw, chh, gap = 380, 130, 110
     x_right = w//2 + gap//2 + cw  # صنعاء on right
     y = 740
-    for cx, city, val in ((x_right - cw//2, "صنعاء", "1,505"), (w//2 - gap//2 - cw//2, "عدن", "2,541")):
+    for cx, city, val in ((x_right - cw//2, "صنعاء", SANAA_USD_SELL), (w//2 - gap//2 - cw//2, "عدن", ADEN_USD_SELL)):
         box = (cx - cw//2, y, cx + cw//2, y + chh)
         shadow_rrect(img, box, 24, NAVY_CARD)
         text(d, (cx, y + 40), city, 32, "ExtraBold", fill=WHITE, anchor="mm")
