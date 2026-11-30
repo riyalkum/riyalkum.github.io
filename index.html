@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريالكم | أسعار الصرف والذهب اليومية في اليمن</title>
+<meta name="description" content="أسعار صرف الريال اليمني مقابل الدولار والريال السعودي في صنعاء وعدن، وأسعار الذهب عيار 21 و18، تحديث يومي من ريالكم.">
+<meta property="og:title" content="ريالكم | أسعار الصرف والذهب اليومية">
+<meta property="og:description" content="أسعار الصرف والذهب في اليمن، تحديث يومي: دولار، ريال سعودي، ذهب — صنعاء وعدن.">
+<meta property="og:image" content="logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#061233; --navy2:#0a1a3f; --gold:#F2B91B; --gold2:#D4A017;
+    --green:#0B7A2E; --green2:#12a544; --white:#ffffff; --muted:#b9c3dd;
+    --card:#0d1e4a; --card2:#102358; --line:rgba(242,185,27,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#0c1f4d 100%);
+    color:var(--white); min-height:100vh; line-height:1.6;
+    background-attachment:fixed;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:22px 0 8px}
+  .logo-ring{
+    width:118px;height:118px;margin:0 auto 14px;border-radius:50%;
+    border:3px solid var(--gold); box-shadow:0 0 34px rgba(242,185,27,.35);
+    overflow:hidden;background:#fff;
+  }
+  .logo-ring img{width:100%;height:100%;object-fit:cover;display:block}
+  h1{font-size:2.3rem;font-weight:800;color:var(--gold);letter-spacing:.5px}
+  .tagline{color:var(--muted);font-size:1.02rem;margin-top:2px}
+  .date-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    background:rgba(212,160,23,.14);border:1px solid var(--gold2);
+    color:var(--gold);border-radius:999px;padding:6px 18px;font-size:.95rem;font-weight:700;
+  }
+  .ticker{
+    margin:18px 0 4px;background:rgba(11,122,46,.16);border:1px solid rgba(18,165,68,.4);
+    border-radius:12px;padding:9px 14px;font-size:.92rem;color:#8fe3ad;text-align:center;
+  }
+  .ticker:empty{display:none}
+  .city-card{
+    margin-top:18px;background:linear-gradient(145deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;
+    box-shadow:0 8px 26px rgba(0,0,0,.28);
+  }
+  .city-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .city-head h2{font-size:1.3rem;font-weight:800;color:var(--white)}
+  .city-label{
+    font-size:.75rem;color:var(--gold);border:1px solid var(--gold2);
+    border-radius:999px;padding:2px 10px;font-weight:700;
+  }
+  .city-label:empty{display:none}
+  .rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rate-box{
+    background:rgba(6,18,51,.55);border:1px solid rgba(255,255,255,.07);
+    border-radius:14px;padding:12px 14px;
+  }
+  .rate-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.02rem;margin-bottom:8px}
+  .cur-badge{
+    width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    font-size:.85rem;font-weight:800;flex-shrink:0;
+  }
+  .cur-usd{background:var(--green);color:#fff}
+  .cur-sar{background:var(--green);color:#fff;font-size:.7rem}
+  .cur-gold{background:var(--gold2);color:#1a1a1a}
+  .buy-sell{display:flex;justify-content:space-between;gap:8px}
+  .bs{flex:1;text-align:center}
+  .bs .k{font-size:.78rem;color:var(--muted);display:block;margin-bottom:2px}
+  .bs .v{font-size:1.28rem;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .bs .v small{font-size:.68rem;color:var(--muted);font-weight:500;display:block}
+  .bs.buy .k{color:#8fe3ad}
+  .gold-section{margin-top:18px}
+  .gold-oz{
+    text-align:center;background:rgba(6,18,51,.55);border:1px dashed var(--gold2);
+    border-radius:12px;padding:10px;margin-bottom:12px;font-size:.95rem;color:var(--muted);
+  }
+  .gold-oz b{color:var(--gold);font-size:1.15rem;font-variant-numeric:tabular-nums}
+  .gold-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .note{
+    margin-top:20px;font-size:.82rem;color:var(--muted);text-align:center;line-height:1.8;
+  }
+  footer{margin-top:26px;text-align:center}
+  .tg-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .tg-btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    background:linear-gradient(145deg,#14307c,#0d2260);border:1px solid var(--gold2);
+    color:var(--white);font-weight:700;font-size:.95rem;border-radius:12px;padding:11px 20px;
+    transition:transform .15s ease;
+  }
+  .tg-btn:hover{transform:translateY(-2px)}
+  .tg-btn svg{width:18px;height:18px;fill:var(--gold)}
+  .foot-brand{margin-top:18px;color:var(--muted);font-size:.85rem}
+  .foot-brand b{color:var(--gold)}
+  .src{margin-top:6px;font-size:.75rem;color:#7f8bb0}
+  .err{background:rgba(122,11,11,.25);border:1px solid #a33;border-radius:12px;padding:10px;text-align:center;font-size:.9rem;margin-top:16px;display:none}
+  @media (max-width:380px){ .bs .v{font-size:1.1rem} h1{font-size:2rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo-ring"><img src="logo-512.jpg" alt="شعار ريالكم"></div>
+    <h1>ريالكم</h1>
+    <div class="tagline">أسعار الصرف والذهب اليومية في اليمن</div>
+    <div class="date-pill" id="datePill">…</div>
+  </header>
+
+  <div class="ticker" id="ticker"></div>
+
+  <main>
+    <section class="city-card">
+      <div class="city-head"><h2>🏙️ صنعاء</h2><span class="city-label" id="sanaaLabel"></span></div>
+      <div class="rate-grid">
+        <div class="rate-box">
+          <div class="rate-title"><span class="cur-badge cur-usd">$</span> الدولار الأمريكي</div>
+          <div class="buy-sell">
+            <div class="bs buy"><span class="k">شراء</span><span class="v" id="sanaaUsdBuy">—</span></div>
+            <div class="bs sell"><span class="k">بيع</span><span class="v" id="sanaaUsdSell">—</span></div>
+          </div>
+        </div>
+        <div class="rate-box">
+          <div class="rate-title"><span class="cur-badge cur-sar">﷼</span> الريال السعودي</div>
+          <div class="buy-sell">
+            <div class="bs buy"><span class="k">شراء</span><span class="v" id="sanaaSarBuy">—</span></div>
+            <div class="bs sell"><span class="k">بيع</span><span class="v" id="sanaaSarSell">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="city-card">
+      <div class="city-head"><h2>🌊 عدن</h2><span class="city-label" id="adenLabel"></span></div>
+      <div class="rate-grid">
+        <div class="rate-box">
+          <div class="rate-title"><span class="cur-badge cur-usd">$</span> الدولار الأمريكي</div>
+          <div class="buy-sell">
+            <div class="bs buy"><span class="k">شراء</span><span class="v" id="adenUsdBuy">—</span></div>
+            <div class="bs sell"><span class="k">بيع</span><span class="v" id="adenUsdSell">—</span></div>
+          </div>
+        </div>
+        <div class="rate-box">
+          <div class="rate-title"><span class="cur-badge cur-sar">﷼</span> الريال السعودي</div>
+          <div class="buy-sell">
+            <div class="bs buy"><span class="k">شراء</span><span class="v" id="adenSarBuy">—</span></div>
+            <div class="bs sell"><span class="k">بيع</span><span class="v" id="adenSarSell">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="city-card gold-section">
+      <div class="city-head"><h2>🪙 الذهب</h2><span class="city-label">ريال يمني / جرام</span></div>
+      <div class="gold-oz">الأونصة عالمياً: <b id="goldOz">—</b> دولار</div>
+      <div class="gold-grid">
+        <div class="rate-box">
+          <div class="rate-title"><span class="cur-badge cur-gold">21</span> عيار 21</div>
+          <div class="buy-sell">
+            <div class="bs"><span class="k">صنعاء</span><span class="v" id="goldSanaa21">—</span></div>
+            <div class="bs"><span class="k">عدن</span><span class="v" id="goldAden21">—</span></div>
+          </div>
+        </div>
+        <div class="rate-box">
+          <div class="rate-title"><span class="cur-badge cur-gold">18</span> عيار 18</div>
+          <div class="buy-sell">
+            <div class="bs"><span class="k">صنعاء</span><span class="v" id="goldSanaa18">—</span></div>
+            <div class="bs"><span class="k">عدن</span><span class="v" id="goldAden18">—</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="note" id="note"></div>
+    <div class="err" id="err">تعذر تحميل آخر تحديث — تُعرض آخر أسعار محفوظة.</div>
+  </main>
+
+  <footer>
+    <div class="tg-btns">
+      <a class="tg-btn" href="https://t.me/riyalkum" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9.04 15.31l-.38 5.32c.54 0 .78-.23 1.06-.5l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.89L21.9 4.6c.31-1.42-.51-1.98-1.46-1.63L2.7 9.86c-1.39.54-1.37 1.32-.24 1.67l4.55 1.42L17.6 6.9c.5-.33.95-.15.58.18l-9.14 8.23z"/></svg>
+        قناة ريالكم
+      </a>
+      <a class="tg-btn" href="https://t.me/riyalkum_bot" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M9.04 15.31l-.38 5.32c.54 0 .78-.23 1.06-.5l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.89L21.9 4.6c.31-1.42-.51-1.98-1.46-1.63L2.7 9.86c-1.39.54-1.37 1.32-.24 1.67l4.55 1.42L17.6 6.9c.5-.33.95-.15.58.18l-9.14 8.23z"/></svg>
+        بوت الأسعار
+      </a>
+    </div>
+    <div class="foot-brand"><b>ريالكم</b> — خدمة يومية لأسعار الصرف والذهب في اليمن</div>
+    <div class="src">المصدر: رصد يومي للسوق الموازي</div>
+  </footer>
+</div>
+
+<script>
+const FALLBACK = {
+  "date":"2026-11-29","updated_at":"2026-11-29T17:40:00+03:00",
+  "sanaa":{"usd":{"buy":533,"sell":535},"sar":{"buy":139.70,"sell":140.10}},
+  "aden":{"usd":{"buy":1553,"sell":1571},"sar":{"buy":410,"sell":413}},
+  "gold":{"oz_usd":3668.5,"aden":{"k21":162100,"k18":139000},"sanaa":{"k21":55200,"k18":47300},"unit":"yer_per_gram"},
+  "aden_label":"نشرة الأحد",
+  "movement":"",
+  "note":"أسعار استرشادية من السوق الموازي، قد تختلف من صراف لآخر."
+};
+
+function fmt(v, range){
+  if (v === null || v === undefined) return range ? range : '—';
+  if (typeof v === 'number'){
+    return Number.isInteger(v) ? v.toLocaleString('en-US') : v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  return v;
+}
+function setRate(id, obj, key){
+  const el = document.getElementById(id);
+  if(!obj) return;
+  el.textContent = fmt(obj[key], obj.range);
+}
+function render(d){
+  try{
+    const dt = new Date(d.date + 'T12:00:00+03:00');
+    const dateStr = dt.toLocaleDateString('ar-YE-u-nu-latn',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    document.getElementById('datePill').textContent = '📅 ' + dateStr;
+  }catch(e){ document.getElementById('datePill').textContent = d.date || ''; }
+  document.getElementById('ticker').textContent = d.movement || '';
+  document.getElementById('sanaaLabel').textContent = d.sanaa_label || '';
+  document.getElementById('adenLabel').textContent = d.aden_label || '';
+
+  const s=d.sanaa||{}, a=d.aden||{};
+  setRate('sanaaUsdBuy', s.usd, 'buy');  setRate('sanaaUsdSell', s.usd, 'sell');
+  setRate('sanaaSarBuy', s.sar, 'buy');  setRate('sanaaSarSell', s.sar, 'sell');
+  setRate('adenUsdBuy', a.usd, 'buy');   setRate('adenUsdSell', a.usd, 'sell');
+  setRate('adenSarBuy', a.sar, 'buy');   setRate('adenSarSell', a.sar, 'sell');
+
+  const g=d.gold||{};
+  document.getElementById('goldOz').textContent = g.oz_usd ? g.oz_usd.toLocaleString('en-US') : '—';
+  setRate('goldSanaa21', g.sanaa, 'k21'); setRate('goldSanaa18', g.sanaa, 'k18');
+  setRate('goldAden21', g.aden, 'k21');   setRate('goldAden18', g.aden, 'k18');
+
+  document.getElementById('note').textContent = d.note || '';
+}
+
+fetch('rates.json?v=' + Date.now(), {cache:'no-store'})
+  .then(r => { if(!r.ok) throw 0; return r.json(); })
+  .then(render)
+  .catch(() => { document.getElementById('err').style.display='block'; render(FALLBACK); });
+</script>
+</body>
+</html>

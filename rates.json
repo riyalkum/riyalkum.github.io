@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "updated_at": "2026-11-29T17:40:00+03:00",
+  "sanaa": {
+    "usd": { "buy": 533, "sell": 535, "range": null },
+    "sar": { "buy": 139.70, "sell": 140.10, "range": null }
+  },
+  "aden": {
+    "usd": { "buy": 1553, "sell": 1571, "range": null },
+    "sar": { "buy": 410, "sell": 413, "range": null }
+  },
+  "gold": {
+    "oz_usd": 3668.5,
+    "aden": { "k21": 162100, "k18": 139000 },
+    "sanaa": { "k21": 55200, "k18": 47300 },
+    "unit": "yer_per_gram"
+  },
+  "sanaa_label": "",
+  "aden_label": "نشرة الأحد",
+  "movement": "",
+  "note": "أسعار استرشادية من السوق الموازي، قد تختلف من صراف لآخر."
+}
