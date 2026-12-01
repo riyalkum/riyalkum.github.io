@@ -13,7 +13,8 @@ hist = json.load(open(hp, encoding='utf-8')) if hp.exists() else []
 today = datetime.date.fromisoformat(d['date'])
 f = lambda v: f'{int(round(v)):,}'
 cur = {'date': d['date'], 'aden_usd_sell': d['aden']['usd']['sell'], 'sanaa_usd_sell': d['sanaa']['usd']['sell'],
-       'gold21_sanaa': d['gold']['sanaa']['k21'], 'gold21_aden': d['gold']['aden']['k21']}
+       'gold21_sanaa': d['gold']['sanaa']['k21'], 'gold21_aden': d['gold']['aden']['k21'],
+       'aden_sar_sell': d['aden']['sar']['sell'], 'sanaa_sar_sell': d['sanaa']['sar']['sell']}
 prev_entries = [e for e in hist if e['date'] < d['date']]
 prev_type = prev_entries[-1].get('hook_type') if prev_entries else None
 yday = prev_entries[-1] if prev_entries and (today - datetime.date.fromisoformat(prev_entries[-1]['date'])).days <= 2 else None
@@ -24,6 +25,18 @@ def near(days_back, tol):
     return min(c, key=lambda e: abs((datetime.date.fromisoformat(e['date']) - t).days)) if c else None
 
 cands = []
+# big-move rule: a notable SAR or USD jump in a city is the real story and beats routine lines.
+# threshold: >=3% or >=10 riyals for SAR, >=3% for USD, vs the previous recorded day.
+big = []
+if yday:
+    for key, label, cityname, minabs in (('aden_sar_sell','الريال السعودي','عدن',10), ('sanaa_sar_sell','الريال السعودي','صنعاء',2),
+                                         ('aden_usd_sell','الدولار','عدن',45), ('sanaa_usd_sell','الدولار','صنعاء',16)):
+        a0, a1 = yday.get(key), cur.get(key)
+        if a0 and a1 and a1 != a0 and (abs(a1-a0) >= minabs or abs(a1-a0)/a0 >= 0.03):
+            big.append((abs(a1-a0)/a0, f'{label} في {cityname} {"↑" if a1>a0 else "↓"} إلى {f(a1)} ريال'))
+if big:
+    big.sort(reverse=True)
+    cands.append(('bigmove', big[0][1]))
 if yday:
     dm = cur['aden_usd_sell'] - yday['aden_usd_sell']
     if dm: cands.append(('day', f'الدولار في عدن اليوم {"↑" if dm>0 else "↓"} {f(abs(dm))} ريال عن أمس'))
@@ -42,8 +55,8 @@ cands.append(('gap', f'الفرق بين صنعاء وعدن اليوم: {f(gap)
 cands.append(('gold', f'جرام الذهب عيار 21 في صنعاء: {f(cur["gold21_sanaa"])} ريال'))
 if yday and cur['aden_usd_sell'] == yday['aden_usd_sell']:
     cands.append(('calm', 'سوق هادئ اليوم: لا تغيّر يُذكر في عدن'))
-cands = [c for c in cands if len(c[1]) <= 48] or cands
-pick = next((c for c in cands if c[0] != prev_type), cands[0])
+cands = [c for c in cands if len(c[1]) <= 48 or c[0]=='bigmove'] or cands
+pick = cands[0] if cands[0][0] == 'bigmove' else next((c for c in cands if c[0] != prev_type), cands[0])
 cur['hook_type'] = pick[0]
 hist = [e for e in hist if e['date'] != d['date']] + [cur]
 hist.sort(key=lambda e: e['date'])

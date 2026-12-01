@@ -5,7 +5,9 @@
   "sanaa_usd_sell": 535,
   "gold21_sanaa": 55200,
   "gold21_aden": 162100,
-  "hook_type": "gap"
+  "hook_type": "gap",
+  "aden_sar_sell": 413,
+  "sanaa_sar_sell": 140.1
  },
  {
   "date": "2026-11-30",
@@ -13,7 +15,9 @@
   "sanaa_usd_sell": 535,
   "gold21_sanaa": 55700.0,
   "gold21_aden": 163600.0,
-  "hook_type": "gold"
+  "hook_type": "gold",
+  "aden_sar_sell": 413,
+  "sanaa_sar_sell": 140.1
  },
  {
   "date": "2026-12-01",
@@ -21,6 +25,8 @@
   "sanaa_usd_sell": 535,
   "gold21_sanaa": 55100.0,
   "gold21_aden": 162600.0,
-  "hook_type": "day"
+  "aden_sar_sell": 450,
+  "sanaa_sar_sell": 140.1,
+  "hook_type": "bigmove"
  }
 ]
