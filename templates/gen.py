@@ -327,6 +327,33 @@ def t7_promo():
     return img
 
 
+# ================= 8. breaking-move alert =================
+# Parameters; defaults are PLACEHOLDERS — set real values before publishing.
+ALERT = {"name": "الريال السعودي", "city": "عدن", "old": "000", "new": "000",
+         "pct": "+0%", "dir": "up", "unit": "ريال (بيع)"}
+
+def t8_alert():
+    w = h = 1080
+    img = bg_navy(w, h, glow_xy=(w//2, 420))
+    d = ImageDraw.Draw(img)
+    header_strip(img, w, "تنبيه ريالكم", "حركة ملحوظة في السوق")
+    text(d, (MARGIN, MARGIN + 40), DATE_LINE, 28, "SemiBold", fill=MUTED, anchor="lm")
+    text(d, (w//2, 310), f'{ALERT["name"]} · {ALERT["city"]}', 54, "ExtraBold", fill=WHITE, anchor="mm")
+    icon = icon_up if ALERT["dir"] == "up" else icon_down
+    icon(d, w//2, 436, 52, GOLD)
+    text(d, (w//2, 578), ALERT["new"], 190, "Black", fill=GOLD, anchor="mm", direction="ltr")
+    text(d, (w//2, 706), ALERT["unit"], 40, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
+    box = (MARGIN, 764, w - MARGIN, 896)
+    shadow_rrect(img, box, 26, NAVY_CARD)
+    d = ImageDraw.Draw(img)
+    text(d, (w//2, 810), f'كان {ALERT["old"]} أمس · أصبح {ALERT["new"]} اليوم', 40, "ExtraBold", fill=WHITE, anchor="mm")
+    text(d, (w//2, 862), ALERT["pct"], 38, "Black", fill=GOLD, anchor="mm", direction="ltr")
+    text(d, (w//2, 946), "تابع التحديثات أول بأول على القناة", 32, "SemiBold", fill=MUTED, anchor="mm")
+    footer_bar(img, w, h)
+    img.convert("RGB").save(f"{OUT}/t8_alert.png")
+    return img
+
+
 if __name__ == "__main__":
-    t1_daily(); t2_story(); t3_gold(); t4_question(); t5_compare(); t6_contest(); t7_promo()
+    t1_daily(); t2_story(); t3_gold(); t4_question(); t5_compare(); t6_contest(); t7_promo(); t8_alert()
     print("done:", os.listdir(OUT))
