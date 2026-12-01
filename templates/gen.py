@@ -333,6 +333,19 @@ ALERT = {"name": "الريال السعودي", "city": "عدن", "old": "000", 
          "pct": "+0%", "dir": "up", "unit": "ريال (بيع)"}
 
 def t8_alert():
+    # pick up an optional rates.json "alert" block:
+    # "alert": {"name": str, "city": str, "old": number, "new": number, "pct": str, "dir": "up"|"down", "unit": str}
+    try:
+        _a = _R.get("alert")
+        if _a:
+            for _k in ("name", "city", "pct", "dir", "unit"):
+                if _k in _a:
+                    ALERT[_k] = _a[_k]
+            for _k in ("old", "new"):
+                if _k in _a:
+                    ALERT[_k] = _fmt(_a[_k])
+    except Exception:
+        pass
     w = h = 1080
     img = bg_navy(w, h, glow_xy=(w//2, 420))
     d = ImageDraw.Draw(img)
