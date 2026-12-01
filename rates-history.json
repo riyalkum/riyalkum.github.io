@@ -14,5 +14,13 @@
   "gold21_sanaa": 55700.0,
   "gold21_aden": 163600.0,
   "hook_type": "gold"
+ },
+ {
+  "date": "2026-12-01",
+  "aden_usd_sell": 1577,
+  "sanaa_usd_sell": 535,
+  "gold21_sanaa": 55100.0,
+  "gold21_aden": 162600.0,
+  "hook_type": "day"
  }
 ]
