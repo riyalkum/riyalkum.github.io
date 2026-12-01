@@ -53,10 +53,20 @@ except Exception:
 # question-of-the-day follows the day's story
 Q_LINE = "\u0627\u0644\u062f\u0648\u0644\u0627\u0631 \u0641\u064a \u0639\u062f\u0646 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639"
 Q_VALUE = ADEN_USD_SELL
+CMP_SUB = "\u0641\u064a \u0633\u0639\u0631 \u0627\u0644\u062f\u0648\u0644\u0627\u0631 \u0627\u0644\u064a\u0648\u0645"
+CMP_GAP = GAP
+CMP_SANAA = SANAA_USD_SELL
+CMP_ADEN = ADEN_USD_SELL
+CMP_UNIT = "\u0631\u064a\u0627\u0644 \u0644\u0643\u0644 \u062f\u0648\u0644\u0627\u0631"
 try:
     if _R.get("hook_type") == "sar_jump":
         Q_LINE = "\u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0641\u064a \u0639\u062f\u0646 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639"
         Q_VALUE = _fmt(_R["aden"]["sar"]["sell"])
+        CMP_SUB = "\u0641\u064a \u0633\u0639\u0631 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0627\u0644\u064a\u0648\u0645"
+        CMP_GAP = f"{int(round(_R['aden']['sar']['sell'] - _R['sanaa']['sar']['sell'])):,}"
+        CMP_SANAA = _fmt(_R["sanaa"]["sar"]["sell"])
+        CMP_ADEN = _fmt(_R["aden"]["sar"]["sell"])
+        CMP_UNIT = "\u0631\u064a\u0627\u0644 \u0644\u0643\u0644 \u0633\u0639\u0648\u062f\u064a"
 except Exception:
     pass
 
@@ -236,15 +246,15 @@ def t5_compare():
     header_strip(img, w, "معلومة اليوم", "اقرأ السوق بسرعة")
     text(d, (MARGIN, MARGIN + 40), DATE_LINE, 28, "SemiBold", fill=MUTED, anchor="lm")
     text(d, (w//2, 300), "الفرق بين صنعاء وعدن", 56, "ExtraBold", fill=WHITE, anchor="mm")
-    text(d, (w//2, 364), "في سعر الدولار اليوم", 36, "SemiBold", fill=MUTED, anchor="mm")
+    text(d, (w//2, 364), CMP_SUB, 36, "SemiBold", fill=MUTED, anchor="mm")
     # hero number
-    text(d, (w//2, 530), GAP, 200, "Black", fill=GOLD, anchor="mm", direction="ltr")
-    text(d, (w//2, 660), "ريال لكل دولار", 44, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
+    text(d, (w//2, 530), CMP_GAP, 200, "Black", fill=GOLD, anchor="mm", direction="ltr")
+    text(d, (w//2, 660), CMP_UNIT, 44, "ExtraBold", fill=GOLD_SOFT, anchor="mm")
     # two city chips with arrow
     cw, chh, gap = 380, 130, 110
     x_right = w//2 + gap//2 + cw  # صنعاء on right
     y = 740
-    for cx, city, val in ((x_right - cw//2, "صنعاء", SANAA_USD_SELL), (w//2 - gap//2 - cw//2, "عدن", ADEN_USD_SELL)):
+    for cx, city, val in ((x_right - cw//2, "صنعاء", CMP_SANAA), (w//2 - gap//2 - cw//2, "عدن", CMP_ADEN)):
         box = (cx - cw//2, y, cx + cw//2, y + chh)
         shadow_rrect(img, box, 24, NAVY_CARD)
         text(d, (cx, y + 40), city, 32, "ExtraBold", fill=WHITE, anchor="mm")
