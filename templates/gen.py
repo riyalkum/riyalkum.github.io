@@ -50,6 +50,16 @@ try:
 except Exception:
     pass
 
+# question-of-the-day follows the day's story
+Q_LINE = "\u0627\u0644\u062f\u0648\u0644\u0627\u0631 \u0641\u064a \u0639\u062f\u0646 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639"
+Q_VALUE = ADEN_USD_SELL
+try:
+    if _R.get("hook_type") == "sar_jump":
+        Q_LINE = "\u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0641\u064a \u0639\u062f\u0646 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639"
+        Q_VALUE = _fmt(_R["aden"]["sar"]["sell"])
+except Exception:
+    pass
+
 
 def currency_block(d, img, box, name, icon_fn, buy, sell):
     """one currency section inside a city card: icon+name, then شراء/بيع columns"""
@@ -195,8 +205,8 @@ def t4_question():
     header_strip(img, w, "سؤال اليوم", "شاركنا توقعك")
     # big question
     text(d, (w//2, 330), "توقّعك؟", 110, "Black", fill=GOLD, anchor="mm")
-    text(d, (w//2, 440), "الدولار في عدن نهاية الأسبوع", 52, "ExtraBold", fill=WHITE, anchor="mm")
-    text(d, (w//2, 510), ADEN_USD_SELL, 64, "Black", fill=MUTED, anchor="mm", direction="ltr")
+    text(d, (w//2, 440), Q_LINE, 52, "ExtraBold", fill=WHITE, anchor="mm")
+    text(d, (w//2, 510), Q_VALUE, 64, "Black", fill=MUTED, anchor="mm", direction="ltr")
     # three option pills
     opts = [("يرتفع", GREEN, icon_up), ("يثبت", GOLD, icon_flat), ("يهبط", RED_SOFT, icon_down)]
     bw, bh, gap = 292, 190, 24
