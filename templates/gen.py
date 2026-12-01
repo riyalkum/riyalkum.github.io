@@ -377,6 +377,32 @@ def t8_alert():
     return img
 
 
+# ================= 9. whatsapp status (forward hook) =================
+def t9_status():
+    # 1080x1920 status card: today's rates + a built-in forward-to-a-friend hook
+    w, h = 1080, 1920
+    img = bg_navy(w, h, glow_xy=(w//2, 280))
+    d = ImageDraw.Draw(img)
+    logo_chip(img, w//2, 170, d=170)
+    text(d, (w//2, 296), "نشرة ريالكم", 64, "Black", fill=WHITE, anchor="mm")
+    text(d, (w//2, 356), DATE_LINE, 30, "SemiBold", fill=MUTED, anchor="mm")
+    hook_pill(img, w, 420, HOOK, h=76)
+    top = 540
+    ch = 420
+    city_card(img, (MARGIN, top, w - MARGIN, top + ch), "صنعاء", USD["sanaa"], SAR["sanaa"])
+    city_card(img, (MARGIN, top + ch + 48, w - MARGIN, top + 2*ch + 48), "عدن", USD["aden"], SAR["aden"])
+    gold_strip(img, w, top + 2*ch + 96, h=132)
+    text(d, (w//2, top + 2*ch + 96 + 132 + 60), "عندك حد يسافر أو يستلم حوالة؟", 40, "ExtraBold", fill=WHITE, anchor="mm")
+    text(d, (w//2, top + 2*ch + 96 + 132 + 112), "أرسلها له، تكفيه عن السؤال", 34, "SemiBold", fill=GOLD_SOFT, anchor="mm")
+    pw = 430
+    py = top + 2*ch + 96 + 132 + 152
+    gold_pill(img, (w//2 - pw//2, py, w//2 + pw//2, py + 74))
+    text(d, (w//2, py + 37), "t.me/riyalkum", 44, "Black", fill=NAVY_DEEP, anchor="mm", direction="ltr")
+    text(d, (w//2, h - 34), "جميع الأسعار استرشادية", 24, "SemiBold", fill=MUTED, anchor="mm")
+    img.convert("RGB").save(f"{OUT}/t9_status.png")
+    return img
+
+
 if __name__ == "__main__":
-    t1_daily(); t2_story(); t3_gold(); t4_question(); t5_compare(); t6_contest(); t7_promo(); t8_alert()
+    t1_daily(); t2_story(); t3_gold(); t4_question(); t5_compare(); t6_contest(); t7_promo(); t8_alert(); t9_status()
     print("done:", os.listdir(OUT))
