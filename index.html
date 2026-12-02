@@ -182,6 +182,14 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,
 .res .n{font-family:var(--fh);font-size:1.45rem;color:var(--gold);direction:ltr;display:block}
 .res .l{font-size:.8rem;color:var(--muted)}
 
+/* share */
+.share{border-radius:26px;padding:24px;background:linear-gradient(145deg,rgba(11,122,46,.22),rgba(10,26,63,.85));border:1px solid var(--line);text-align:center}
+.share h2{font-size:1.6rem}
+.share p{color:var(--muted);margin-top:6px}
+.share-btns{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.share-btns .btn{cursor:pointer;font-family:var(--fh)}
+button.btn{border:1px solid var(--line)}
+
 /* about / faq */
 .seo{border-radius:22px;padding:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:#c9d3ee;font-size:.98rem}
 .seo h2{font-size:1.3rem;color:#fff;margin:14px 0 6px}.seo h2:first-child{margin-top:0}
@@ -321,6 +329,18 @@ footer{margin:34px 0 0;padding:30px 0 40px;border-top:1px solid rgba(242,185,27,
       </div>
     </section>
 
+    <section id="share">
+      <div class="share rv">
+        <h2>📤 شارك أسعار اليوم</h2>
+        <p>زر واحد يرسل أسعار اليوم بتاريخها لمن يحتاجها. النص يُبنى من آخر تحديث لحظة الضغط.</p>
+        <div class="share-btns">
+          <a class="btn wa" id="shareWa" href="https://t.me/riyalkum" target="_blank" rel="noopener">واتساب</a>
+          <a class="btn" id="shareTg" href="https://t.me/riyalkum" target="_blank" rel="noopener">تيليجرام</a>
+          <button class="btn ghost" id="shareCopy" type="button">نسخ النص</button>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="seo rv">
 <!--SEO:SUMMARY-->
@@ -399,7 +419,31 @@ function render(d){
   setRate('hAden', a.usd, 'sell', true);  setRate('hAdenB', a.usd, 'buy');
   setRate('hGold', g.sanaa, 'k21', true); setRate('hGoldA', g.aden, 'k21');
   $('note').textContent = d.note || '';
+  updateShare(d);
   convert();
+}
+const SITE_URL = 'https://riyalkum.netlify.app/';
+function updateShare(d){
+  try{
+    const s=d.sanaa||{}, a=d.aden||{}, g=d.gold||{};
+    const dt = new Date(d.date + 'T12:00:00+03:00').toLocaleDateString('ar-YE-u-nu-latn',{weekday:'long', day:'numeric', month:'long'});
+    const lines = [
+      'أسعار الصرف والذهب — ' + dt,
+      'الدولار: عدن ' + fmt(a.usd && a.usd.sell) + ' · صنعاء ' + fmt(s.usd && s.usd.sell),
+      'السعودي: عدن ' + fmt(a.sar && a.sar.sell) + ' · صنعاء ' + fmt(s.sar && s.sar.sell),
+      'الذهب عيار 21: عدن ' + fmt(g.aden && g.aden.k21) + ' · صنعاء ' + fmt(g.sanaa && g.sanaa.k21),
+      d.note || 'أسعار استرشادية.',
+      'المصدر: ريالكم ' + SITE_URL
+    ];
+    const txt = lines.join('\n');
+    $('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    $('shareTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(SITE_URL) + '&text=' + encodeURIComponent(txt);
+    $('shareCopy').onclick = function(){
+      const b = $('shareCopy'), done = () => { b.textContent = 'تم النسخ ✓'; setTimeout(()=>{ b.textContent = 'نسخ النص'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+      else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }
+    };
+  }catch(e){}
 }
 function convert(){
   if(!RATES) return;
