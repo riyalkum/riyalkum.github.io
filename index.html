@@ -427,10 +427,12 @@ function updateShare(d){
   try{
     const s=d.sanaa||{}, a=d.aden||{}, g=d.gold||{};
     const dt = new Date(d.date + 'T12:00:00+03:00').toLocaleDateString('ar-YE-u-nu-latn',{weekday:'long', day:'numeric', month:'long'});
+    const sarAden = fmt(a.sar && a.sar.sell) + (d.aden_label ? ' — ' + d.aden_label : '');
+    const sarSanaa = fmt(s.sar && s.sar.sell) + (d.sanaa_label ? ' — ' + d.sanaa_label : '');
     const lines = [
       'أسعار الصرف والذهب — ' + dt,
       'الدولار: عدن ' + fmt(a.usd && a.usd.sell) + ' · صنعاء ' + fmt(s.usd && s.usd.sell),
-      'السعودي: عدن ' + fmt(a.sar && a.sar.sell) + ' · صنعاء ' + fmt(s.sar && s.sar.sell),
+      'السعودي: عدن ' + sarAden + ' · صنعاء ' + sarSanaa,
       'الذهب عيار 21: عدن ' + fmt(g.aden && g.aden.k21) + ' · صنعاء ' + fmt(g.sanaa && g.sanaa.k21),
       d.note || 'أسعار استرشادية.',
       'المصدر: ريالكم ' + SITE_URL
