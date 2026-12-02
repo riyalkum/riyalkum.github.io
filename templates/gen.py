@@ -41,7 +41,11 @@ try:
     _d = datetime.date.fromisoformat(_R["date"])
     DATE_LINE = _ar_digits(f"{_AR_DAYS[_d.weekday()]} {_d.day} {_AR_MONTHS[_d.month-1]} {_d.year}")
     if _R.get("aden_label") and _AR_DAYS[_d.weekday()] not in _R["aden_label"]:
-        DATE_LINE += " \u00b7 " + _R["aden_label"]
+        _full = DATE_LINE + " \u00b7 " + _R["aden_label"]
+        # breathing room: the label suffix joins the date line only if it fits the header zone
+        _probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        if text_size(_probe, _full, 28, "SemiBold")[0] <= 380:
+            DATE_LINE = _full
     GAP = _fmt(_R["aden"]["usd"]["sell"] - _R["sanaa"]["usd"]["sell"])
     HOOK = _R.get("hook") or f"\u0627\u0644\u0641\u0631\u0642 \u0628\u064a\u0646 \u0635\u0646\u0639\u0627\u0621 \u0648\u0639\u062f\u0646 \u0627\u0644\u064a\u0648\u0645: {GAP} \u0631\u064a\u0627\u0644 \u0644\u0644\u062f\u0648\u0644\u0627\u0631"
     ADEN_USD_SELL = _fmt(_R["aden"]["usd"]["sell"])
