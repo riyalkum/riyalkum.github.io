@@ -26,7 +26,7 @@
 
 تحياتنا،
 فريق ريالكم
-t.me/riyalkum · riyalkum.netlify.app
+t.me/riyalkum
 
 ## 2) محلات الذهب
 
