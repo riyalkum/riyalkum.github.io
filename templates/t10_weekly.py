@@ -9,7 +9,7 @@ DAYS = ["\u0627\u0644\u0627\u062b\u0646\u064a\u0646","\u0627\u0644\u062b\u0644\u
 def f(n): return f"{n:,}"
 
 def t10_weekly():
-    hist = json.load(open(os.path.join(BASE, "..", "rates-history.json"), encoding="utf-8"))[-6:]
+    hist = json.load(open(os.environ.get("HIST") or os.path.join(BASE, "..", "rates-history.json"), encoding="utf-8"))[-6:]
     w = h = 1080
     img = bg_navy(w, h, glow_xy=(w//2, 260))
     d = ImageDraw.Draw(img)
