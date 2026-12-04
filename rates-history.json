@@ -48,5 +48,15 @@
   "aden_sar_sell": 428,
   "sanaa_sar_sell": 140.2,
   "hook_type": "bigmove"
+ },
+ {
+  "date": "2026-12-04",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 533,
+  "gold21_sanaa": 54900,
+  "gold21_aden": 168100,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap"
  }
 ]
