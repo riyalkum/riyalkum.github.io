@@ -99,9 +99,16 @@ def gold_pill(img, box, fill=GOLD, radius=None):
     x0, y0, x1, y1 = box
     r = radius if radius is not None else (y1 - y0) // 2
     shadow_rrect(img, box, r, fill, shadow_alpha=90, shadow_blur=14, shadow_dy=6)
-    # subtle top highlight
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([x0+3, y0+3, x1-3, (y0+y1)//2], r, fill=None)
+    # top highlight: a soft lighter band on the upper half, drawn as a real fill.
+    # (the old call passed fill=None, and this Pillow draws a 1px outline anyway,
+    #  which printed a light line straight through the pill text)
+    hl = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(hl).rounded_rectangle([x0 + 5, y0 + 5, x1 - 5, (y0 + y1) // 2], max(r - 4, 2),
+                                         fill=(255, 255, 255, 22))
+    if img.mode == "RGBA":
+        img.alpha_composite(hl)
+    else:
+        img.paste(Image.alpha_composite(img.convert("RGBA"), hl).convert("RGB"), (0, 0))
 
 def logo_chip(img, cx, cy, d=128, ring=GOLD, ring_w=5):
     """logo pasted in a white circular chip"""

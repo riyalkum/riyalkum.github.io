@@ -219,6 +219,7 @@ def t4_question():
     img = bg_navy(w, h, glow_xy=(w//2, 260))
     d = ImageDraw.Draw(img)
     header_strip(img, w, "سؤال اليوم", "شاركنا توقعك")
+    text(d, (MARGIN, MARGIN + 40), DATE_LINE, 28, "SemiBold", fill=MUTED, anchor="lm")
     # big question
     text(d, (w//2, 330), "توقّعك؟", 110, "Black", fill=GOLD, anchor="mm")
     text(d, (w//2, 440), Q_LINE, 52, "ExtraBold", fill=WHITE, anchor="mm")
