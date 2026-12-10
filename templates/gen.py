@@ -24,6 +24,10 @@ def _ar_digits(s):
 def _fmt(n):
     s = f"{float(n):,.2f}".rstrip("0").rstrip(".")
     return s
+def _fmt_sar(n):
+    # Saudi riyal on cards: match the site. Whole rates print whole, fractional rates keep two decimals.
+    x = float(n)
+    return f"{x:,.2f}" if x != int(x) else f"{int(x):,}"
 GAP = "1,036"
 ADEN_USD_SELL = "2,541"
 SANAA_USD_SELL = "1,505"
@@ -33,8 +37,8 @@ try:
         _R = json.load(_f)
     USD = {"sanaa": (_fmt(_R["sanaa"]["usd"]["buy"]), _fmt(_R["sanaa"]["usd"]["sell"])),
            "aden":  (_fmt(_R["aden"]["usd"]["buy"]),  _fmt(_R["aden"]["usd"]["sell"]))}
-    SAR = {"sanaa": (_fmt(_R["sanaa"]["sar"]["buy"]), _fmt(_R["sanaa"]["sar"]["sell"])),
-           "aden":  (_fmt(_R["aden"]["sar"]["buy"]),  _fmt(_R["aden"]["sar"]["sell"]))}
+    SAR = {"sanaa": (_fmt_sar(_R["sanaa"]["sar"]["buy"]), _fmt_sar(_R["sanaa"]["sar"]["sell"])),
+           "aden":  (_fmt_sar(_R["aden"]["sar"]["buy"]),  _fmt_sar(_R["aden"]["sar"]["sell"]))}
     G21 = {"sanaa": _fmt(_R["gold"]["sanaa"]["k21"]), "aden": _fmt(_R["gold"]["aden"]["k21"])}
     G18 = {"sanaa": _fmt(_R["gold"]["sanaa"]["k18"]), "aden": _fmt(_R["gold"]["aden"]["k18"])}
     OUNCE = _fmt(_R["gold"]["oz_usd"])
@@ -67,11 +71,11 @@ CMP_UNIT = "\u0631\u064a\u0627\u0644 \u0644\u0643\u0644 \u062f\u0648\u0644\u0627
 try:
     if _R.get("hook_type") == "sar_jump":
         Q_LINE = "\u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0641\u064a \u0639\u062f\u0646 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639"
-        Q_VALUE = _fmt(_R["aden"]["sar"]["sell"])
+        Q_VALUE = _fmt_sar(_R["aden"]["sar"]["sell"])
         CMP_SUB = "\u0641\u064a \u0633\u0639\u0631 \u0627\u0644\u0633\u0639\u0648\u062f\u064a \u0627\u0644\u064a\u0648\u0645"
         CMP_GAP = f"{int(round(_R['aden']['sar']['sell'] - _R['sanaa']['sar']['sell'])):,}"
-        CMP_SANAA = _fmt(_R["sanaa"]["sar"]["sell"])
-        CMP_ADEN = _fmt(_R["aden"]["sar"]["sell"])
+        CMP_SANAA = _fmt_sar(_R["sanaa"]["sar"]["sell"])
+        CMP_ADEN = _fmt_sar(_R["aden"]["sar"]["sell"])
         CMP_UNIT = "\u0631\u064a\u0627\u0644 \u0644\u0643\u0644 \u0633\u0639\u0648\u062f\u064a"
 except Exception:
     pass
