@@ -34,6 +34,11 @@ html = setid(html, 'note', d.get('note', ''))
 html = setid(html, 'hSanaa', fmt(s['usd']['sell'], s['usd'].get('range'))); html = setid(html, 'hSanaaB', fmt(s['usd']['buy'], s['usd'].get('range')))
 html = setid(html, 'hAden', fmt(a['usd']['sell'], a['usd'].get('range')));  html = setid(html, 'hAdenB', fmt(a['usd']['buy'], a['usd'].get('range')))
 html = setid(html, 'hGold', fmt(g['sanaa']['k21'])); html = setid(html, 'hGoldA', fmt(g['aden']['k21']))
+# converter static result (no-JS default: 100 USD at today's sell rate, same formatting as the table cells)
+_amt = 100
+for _cid, _c in (('rSanaa', s), ('rAden', a)):
+    _sell = _c['usd'].get('sell')
+    html = setid(html, _cid, fmt(_amt * _sell) if isinstance(_sell, (int, float)) else '—')
 # JS FALLBACK (used only if rates.json fails to load) is regenerated from the same feed
 _fb = {k: d[k] for k in ('date','updated_at','sanaa','aden','gold','aden_label','sanaa_label','movement','note','hook') if k in d}
 _fbtxt = 'const FALLBACK = ' + json.dumps(_fb, ensure_ascii=False) + ';'
