@@ -28,6 +28,7 @@ def _fmt_sar(n):
     # Saudi riyal on cards: match the site. Whole rates print whole, fractional rates keep two decimals.
     x = float(n)
     return f"{x:,.2f}" if x != int(x) else f"{int(x):,}"
+GOLD_BASIS = ""   # e.g. "3,736$ — 18:35": ounce basis printed on the card face when set
 GAP = "1,036"
 ADEN_USD_SELL = "2,541"
 SANAA_USD_SELL = "1,505"
@@ -171,10 +172,11 @@ def t2_story():
     ch = 420
     city_card(img, (MARGIN, top, w - MARGIN, top + ch), "صنعاء", USD["sanaa"], SAR["sanaa"])
     city_card(img, (MARGIN, top + ch + 56, w - MARGIN, top + 2*ch + 56), "عدن", USD["aden"], SAR["aden"])
-    gold_strip(img, w, top + 2*ch + 112, h=136)
+    gold_strip(img, w, top + 2*ch + 76, h=136)
     # disclaimer right under the gold strip, then CTA owns the bottom
-    text(d, (w//2, top + 2*ch + 112 + 136 + 36), "جميع الأسعار استرشادية", 24, "SemiBold", fill=MUTED, anchor="mm")
-    y = top + 2*ch + 112 + 136 + 76
+    _basis = (f"الأونصة {GOLD_BASIS} · " if GOLD_BASIS else "")
+    text(d, (w//2, top + 2*ch + 76 + 136 + 40), _basis + "جميع الأسعار استرشادية", 24, "SemiBold", fill=MUTED, anchor="mm")
+    y = top + 2*ch + 76 + 136 + 96
     text(d, (w//2, y), "تابع النشرة يومياً", 40, "ExtraBold", fill=WHITE, anchor="mm")
     pw = 430
     gold_pill(img, (w//2 - pw//2, y + 38, w//2 + pw//2, y + 38 + 74))
