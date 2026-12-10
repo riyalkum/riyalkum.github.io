@@ -8,7 +8,7 @@ Output: ../og.jpg in the site root.
 import os
 from PIL import Image, ImageDraw, ImageFilter
 from brand import (NAVY, NAVY_DEEP, NAVY_CARD, GOLD, GOLD_SOFT, GOLD_DARK, WHITE,
-                   MUTED, GREEN_BR, font, text, vgrad, BASE, LOGO_PATH)
+                   MUTED, OFFWHITE, GREEN_BR, font, text, vgrad, BASE, LOGO_PATH)
 
 W, H = 1200, 630
 MARGIN = 72
@@ -45,7 +45,7 @@ except Exception as e:
 right = W - MARGIN
 text(d, (right, 126), "ريالكم", 104, "Black", fill=GOLD, anchor="ra")
 text(d, (right, 292), "أسعار الصرف والذهب اليوم في اليمن", 42, "ExtraBold", fill=WHITE, anchor="ra")
-text(d, (right, 366), "صنعاء وعدن — تحديث يومي", 30, "SemiBold", fill=MUTED, anchor="ra")
+text(d, (right, 366), "صنعاء وعدن — تحديث يومي", 31, "Bold", fill=OFFWHITE, anchor="ra")
 
 # ---- handle pill, bottom right ----
 pill_w, pill_h = 392, 76
