@@ -1,113 +1,123 @@
 [
-  {
-    "date": "2026-11-29",
-    "aden_usd_sell": 1573,
-    "sanaa_usd_sell": 535,
-    "gold21_sanaa": 54900,
-    "gold21_aden": 161500,
-    "hook_type": "gap",
-    "aden_sar_sell": 413,
-    "sanaa_sar_sell": 140.1
-  },
-  {
-    "date": "2026-11-30",
-    "aden_usd_sell": 1571,
-    "sanaa_usd_sell": 535,
-    "gold21_sanaa": 55700.0,
-    "gold21_aden": 163600.0,
-    "hook_type": "gold",
-    "aden_sar_sell": 413,
-    "sanaa_sar_sell": 140.1
-  },
-  {
-    "date": "2026-12-01",
-    "aden_usd_sell": 1577,
-    "sanaa_usd_sell": 535,
-    "gold21_sanaa": 55100.0,
-    "gold21_aden": 162600.0,
-    "aden_sar_sell": 413,
-    "sanaa_sar_sell": 140.1,
-    "hook_type": "sar_jump",
-    "aden_sar_parallel_sell": 450
-  },
-  {
-    "date": "2026-12-02",
-    "aden_usd_sell": 1579,
-    "sanaa_usd_sell": 533,
-    "gold21_sanaa": 54000,
-    "gold21_aden": 160000,
-    "aden_sar_sell": 413,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "sar_split_override"
-  },
-  {
-    "date": "2026-12-03",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 533,
-    "gold21_sanaa": 54800,
-    "gold21_aden": 167700,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "bigmove"
-  },
-  {
-    "date": "2026-12-04",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 533,
-    "gold21_sanaa": 55000,
-    "gold21_aden": 168200,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "gap"
-  },
-  {
-    "date": "2026-12-05",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 536,
-    "gold21_sanaa": 57200,
-    "gold21_aden": 174000,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "week"
-  },
-  {
-    "date": "2026-12-06",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 536,
-    "gold21_sanaa": 57200,
-    "gold21_aden": 174000,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "gap"
-  },
-  {
-    "date": "2026-12-07",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 536,
-    "gold21_sanaa": 56800,
-    "gold21_aden": 172700,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "gap_override"
-  },
-  {
-    "date": "2026-12-08",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 536,
-    "gold21_sanaa": 57000,
-    "gold21_aden": 173300,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "gap_override"
-  },
-  {
-    "date": "2026-12-09",
-    "aden_usd_sell": 1630,
-    "sanaa_usd_sell": 536,
-    "gold21_sanaa": 56900,
-    "gold21_aden": 173200,
-    "aden_sar_sell": 428,
-    "sanaa_sar_sell": 140.2,
-    "hook_type": "gap_override"
-  }
+ {
+  "date": "2026-11-29",
+  "aden_usd_sell": 1573,
+  "sanaa_usd_sell": 535,
+  "gold21_sanaa": 54900,
+  "gold21_aden": 161500,
+  "hook_type": "gap",
+  "aden_sar_sell": 413,
+  "sanaa_sar_sell": 140.1
+ },
+ {
+  "date": "2026-11-30",
+  "aden_usd_sell": 1571,
+  "sanaa_usd_sell": 535,
+  "gold21_sanaa": 55700.0,
+  "gold21_aden": 163600.0,
+  "hook_type": "gold",
+  "aden_sar_sell": 413,
+  "sanaa_sar_sell": 140.1
+ },
+ {
+  "date": "2026-12-01",
+  "aden_usd_sell": 1577,
+  "sanaa_usd_sell": 535,
+  "gold21_sanaa": 55100.0,
+  "gold21_aden": 162600.0,
+  "aden_sar_sell": 413,
+  "sanaa_sar_sell": 140.1,
+  "hook_type": "sar_jump",
+  "aden_sar_parallel_sell": 450
+ },
+ {
+  "date": "2026-12-02",
+  "aden_usd_sell": 1579,
+  "sanaa_usd_sell": 533,
+  "gold21_sanaa": 54000,
+  "gold21_aden": 160000,
+  "aden_sar_sell": 413,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "sar_split_override"
+ },
+ {
+  "date": "2026-12-03",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 533,
+  "gold21_sanaa": 54800,
+  "gold21_aden": 167700,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "bigmove"
+ },
+ {
+  "date": "2026-12-04",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 533,
+  "gold21_sanaa": 55000,
+  "gold21_aden": 168200,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap"
+ },
+ {
+  "date": "2026-12-05",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 57200,
+  "gold21_aden": 174000,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "week"
+ },
+ {
+  "date": "2026-12-06",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 57200,
+  "gold21_aden": 174000,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap"
+ },
+ {
+  "date": "2026-12-07",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 56800,
+  "gold21_aden": 172700,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap_override"
+ },
+ {
+  "date": "2026-12-08",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 57000,
+  "gold21_aden": 173300,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap_override"
+ },
+ {
+  "date": "2026-12-09",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 56900,
+  "gold21_aden": 173200,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap_override"
+ },
+ {
+  "date": "2026-12-10",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 57200,
+  "gold21_aden": 174000,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap"
+ }
 ]
