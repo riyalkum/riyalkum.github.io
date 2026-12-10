@@ -1,0 +1,3 @@
+templates/out/
+__pycache__/
+*.pyc
