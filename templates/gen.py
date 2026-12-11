@@ -153,7 +153,8 @@ def t1_daily():
     city_card(img, (w - MARGIN - cw, top, w - MARGIN, top + ch), "صنعاء", USD["sanaa"], SAR["sanaa"])
     city_card(img, (MARGIN, top, MARGIN + cw, top + ch), "عدن", USD["aden"], SAR["aden"])
     gold_strip(img, w, top + ch + 50, h=140)
-    footer_bar(img, w, h)
+    _basis = (f"الأونصة {GOLD_BASIS} · " if GOLD_BASIS else "")
+    footer_bar(img, w, h, note=_basis + "جميع الأسعار استرشادية")
     img.convert("RGB").save(f"{OUT}/t1_daily_square.png")
     return img
 
