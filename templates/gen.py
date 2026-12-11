@@ -195,7 +195,8 @@ def t3_gold():
     # world ounce hero
     cy = 470
     icon_goldbars(d, w//2, cy - 130, 90)
-    text(d, (w//2, cy), "الأونصة عالمياً", 40, "SemiBold", fill=GOLD_SOFT, anchor="mm")
+    _t = (" · قراءة " + GOLD_BASIS.split("—")[-1].strip()) if GOLD_BASIS else ""
+    text(d, (w//2, cy), "الأونصة عالمياً" + _t, 40, "SemiBold", fill=GOLD_SOFT, anchor="mm")
     text(d, (w//2, cy + 96), "$" + OUNCE, 120, "Black", fill=GOLD, anchor="mm", direction="ltr")
     # local rows card
     box = (MARGIN, 660, w - MARGIN, 966)
