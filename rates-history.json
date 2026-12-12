@@ -129,5 +129,15 @@
     "aden_sar_sell": 428,
     "sanaa_sar_sell": 140.2,
     "hook_type": "gold_drop_override"
+  },
+  {
+    "date": "2026-12-12",
+    "aden_usd_sell": 1630,
+    "sanaa_usd_sell": 536,
+    "gold21_sanaa": 56300,
+    "gold21_aden": 171100,
+    "aden_sar_sell": 428,
+    "sanaa_sar_sell": 140.2,
+    "hook_type": "gold_rise_override"
   }
 ]
