@@ -331,10 +331,10 @@ def t7_promo():
     text(d, (w//2, 322), "بوت ريالكم", 74, "Black", fill=WHITE, anchor="mm")
     text(d, (w//2, 388), "كل أسعار الصرف والذهب في جيبك", 38, "SemiBold", fill=GOLD_SOFT, anchor="mm")
     feats = [
-        ("سعر الدولار والريال السعودي لحظة بلحظة", icon_dollar),
+        ("سعر الدولار والريال السعودي في عدن وصنعاء", icon_dollar),
         ("أسعار الذهب عيار 21 و 18", icon_goldbars),
         ("حاسبة تحويل بين العملات", icon_chart),
-        ("تنبيه يومي يوصلك أول بأول", lambda d, cx, cy, r: icon_up(d, cx, cy, r, GOLD)),
+        ("تنبيه يومي بالوقت اللي تختاره", lambda d, cx, cy, r: icon_up(d, cx, cy, r, GOLD)),
     ]
     y = 448
     for s, icn in feats:
