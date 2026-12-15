@@ -320,5 +320,24 @@
   "read_time": "08:04",
   "source_line": "(بيانات الكريمي 08:04 صباحاً)",
   "bulletin_post": 69
+ },
+ {
+  "date": "2026-12-15",
+  "aden_usd_sell": 1630,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 55700,
+  "gold21_aden": 169400,
+  "aden_sar_sell": 428,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "flat_streak_override",
+  "aden_usd_buy": 1615,
+  "sanaa_usd_buy": 534,
+  "aden_sar_buy": 425,
+  "sanaa_sar_buy": 139.9,
+  "gold18_aden": 145200,
+  "gold18_sanaa": 47700,
+  "oz_usd": 3693,
+  "read_time": "07:04",
+  "source_line": "(بيانات الكريمي 07:04 صباحاً)"
  }
 ]
