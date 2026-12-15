@@ -64,8 +64,8 @@
   "sar_sell": 413,
   "verified_me": true,
   "group": "market",
-  "note": "لم يدخل المتوسط (ليس من الخمسة المعتمدة)",
-  "included_in_average": false
+  "note": "المصدر الخامس في المتوسط المنشور (عدن تايم، منبر عدن، المشهد، تهامة، بقش)",
+  "included_in_average": true
  },
  {
   "date": "2026-12-15",
