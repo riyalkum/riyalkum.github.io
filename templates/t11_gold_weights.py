@@ -14,7 +14,8 @@ def t11():
     img = bg_navy(w, h, glow_xy=(w//2, 260))
     d = ImageDraw.Draw(img)
     header_strip(img, w, "ذهب عيار 21 بالوزن", "كم يكلف؟ حساب من سعر الجرام")
-    text(d, (MARGIN, 96), gen.DATE_LINE.split(" · ")[0], 28, "SemiBold", fill=MUTED, anchor="la")
+    # the hijri suffix makes the date line longer; 22pt keeps it clear of the title on this layout
+    text(d, (MARGIN, 92), " · ".join(gen.DATE_LINE.split(" · ")[:2]), 22, "SemiBold", fill=MUTED, anchor="la")
     top, rh = 300, 92
     box = (MARGIN, top, w - MARGIN, top + rh*5 + 40)
     shadow_rrect(img, box, 26, NAVY_CARD)

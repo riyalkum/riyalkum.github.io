@@ -14,13 +14,22 @@ def t10_weekly():
     img = bg_navy(w, h, glow_xy=(w//2, 260))
     d = ImageDraw.Draw(img)
     header_strip(img, w, "حصاد الأسبوع", "الدولار (بيع) في عدن وصنعاء")
-    text(d, (MARGIN, 96), gen.DATE_LINE.split(" · ")[0], 28, "SemiBold", fill=MUTED, anchor="la")
+    text(d, (MARGIN, 96), " · ".join(gen.DATE_LINE.split(" · ")[:2]), 28, "SemiBold", fill=MUTED, anchor="la")
     a0, a1 = hist[0]["aden_usd_sell"], hist[-1]["aden_usd_sell"]
     s0, s1 = hist[0]["sanaa_usd_sell"], hist[-1]["sanaa_usd_sell"]
     pct = (a1 - a0) / a0 * 100
-    text(d, (w//2, 300), f"عدن: {f(a0)} إلى {f(a1)}", 60, "Black", fill=GOLD, anchor="mm")
-    text(d, (w//2, 380), f"ارتفاع {f(a1-a0)} ريال (+{pct:.1f}%) منذ {hist[0]['date'][8:]} نوفمبر", 36, "ExtraBold", fill=WHITE, anchor="mm")
-    text(d, (w//2, 436), f"صنعاء شبه ثابتة: {f(s0)} إلى {f(s1)}", 32, "SemiBold", fill=GOLD_SOFT, anchor="mm")
+    _aden_line = f"عدن: {f(a0)}" if a0 == a1 else f"عدن: {f(a0)} إلى {f(a1)}"
+    text(d, (w//2, 300), _aden_line, 60, "Black", fill=GOLD, anchor="mm")
+    _MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+    _y, _m, _dd = hist[0]["date"].split("-")
+    since = f"{int(_dd)} {_MONTHS[int(_m)-1]}"
+    if a1 == a0:
+        line2 = f"بدون تغيير منذ {since}"
+    else:
+        line2 = f"{chr(1575)+'رتفاع' if a1>a0 else 'انخفاض'} {f(abs(a1-a0))} ريال منذ {since}"
+    text(d, (w//2, 380), line2, 36, "ExtraBold", fill=WHITE, anchor="mm")
+    _sanaa_line = f"صنعاء: {f(s0)}" if s0 == s1 else f"صنعاء: {f(s0)} إلى {f(s1)}"
+    text(d, (w//2, 436), _sanaa_line, 32, "SemiBold", fill=GOLD_SOFT, anchor="mm")
     top, rh = 505, 58
     box = (MARGIN, top, w - MARGIN, top + rh*(len(hist)+1) + 24)
     shadow_rrect(img, box, 26, NAVY_CARD)
