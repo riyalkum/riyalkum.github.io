@@ -405,8 +405,9 @@ function setRate(id, obj, key, anim){
 function render(d){
   RATES = d;
   try{
+    const hj = (d.hijri && d.hijri.ar) ? (' · ' + d.hijri.ar) : '';
     const dt = new Date(d.date + 'T12:00:00+03:00');
-    $('datePill').textContent = '📅 ' + dt.toLocaleDateString('ar-YE-u-nu-latn',{weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    $('datePill').textContent = '📅 ' + dt.toLocaleDateString('ar-YE-u-nu-latn',{weekday:'long', year:'numeric', month:'long', day:'numeric'}) + hj;
   }catch(e){ $('datePill').textContent = d.date || ''; }
   $('ticker').textContent = d.movement || '';
   $('hookLine').textContent = d.hook || '';

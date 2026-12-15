@@ -45,6 +45,11 @@ try:
     OUNCE = _fmt(_R["gold"]["oz_usd"])
     _d = datetime.date.fromisoformat(_R["date"])
     DATE_LINE = _ar_digits(f"{_AR_DAYS[_d.weekday()]} {_d.day} {_AR_MONTHS[_d.month-1]} {_d.year}")
+    # Hijri date: read from rates.json only, never computed here.
+    _hj = (_R.get("hijri") or {}).get("ar")
+    if not _hj:
+        raise SystemExit("rates.json has no hijri.ar — refusing to render a card without the Hijri date")
+    DATE_LINE = DATE_LINE + " \u00b7 " + _hj
     if _R.get("aden_label") and _AR_DAYS[_d.weekday()] not in _R["aden_label"]:
         _full = DATE_LINE + " \u00b7 " + _R["aden_label"]
         # breathing room: the label suffix joins the date line only if it fits the header zone

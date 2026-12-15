@@ -19,9 +19,14 @@ DAYS = ['الإثنين','الثلاثاء','الأربعاء','الخميس','�
 MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
 dt = datetime.date.fromisoformat(d['date'])
 date_ar = f'{DAYS[dt.weekday()]} {dt.day} {MONTHS[dt.month-1]} {dt.year}'
+# Hijri date: read from rates.json only, never computed here.
+hijri_ar = (d.get('hijri') or {}).get('ar')
+if not hijri_ar:
+    raise SystemExit('rates.json has no hijri.ar — refusing to build the site date line without the Hijri date')
+date_ar_full = date_ar + ' · ' + hijri_ar
 
 s, a, g = d['sanaa'], d['aden'], d['gold']
-html = setid(html, 'datePill', '📅 ' + date_ar)
+html = setid(html, 'datePill', '📅 ' + date_ar_full)
 for city, c in (('sanaa', s), ('aden', a)):
     for cur in ('usd', 'sar'):
         for k, kk in (('Buy', 'buy'), ('Sell', 'sell')):
@@ -40,7 +45,7 @@ for _cid, _c in (('rSanaa', s), ('rAden', a)):
     _sell = _c['usd'].get('sell')
     html = setid(html, _cid, fmt(_amt * _sell) if isinstance(_sell, (int, float)) else '—')
 # JS FALLBACK (used only if rates.json fails to load) is regenerated from the same feed
-_fb = {k: d[k] for k in ('date','updated_at','sanaa','aden','gold','aden_label','sanaa_label','movement','note','hook') if k in d}
+_fb = {k: d[k] for k in ('date','updated_at','sanaa','aden','gold','aden_label','sanaa_label','movement','note','hook','hijri') if k in d}
 _fbtxt = 'const FALLBACK = ' + json.dumps(_fb, ensure_ascii=False) + ';'
 html = re.sub(r'const FALLBACK = \{.*?\};', lambda m: _fbtxt, html, count=1, flags=re.S)
 
