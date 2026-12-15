@@ -61,5 +61,7 @@
     }
   },
   "basis_note": "ملاحظة: عدن اليوم على أساس جديد — متوسط سوق من خمسة مصادر (1,559 / 1,576) بدل لوحة الكريمي (1,615 / 1,630، مذكورة في التذييل). لذلك لا مقارنة يومية لعدن اليوم، والمقارنة تبدأ من غد.",
-  "basis_switch": true
+  "basis_switch": true,
+  "aden_source": "متوسط خمسة مصادر: عدن تايم، منبر عدن، المشهد اليمني، تهامة 24، بقش",
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
 }

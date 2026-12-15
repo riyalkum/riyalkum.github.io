@@ -1,0 +1,81 @@
+[
+ {
+  "date": "2026-12-10",
+  "aden_basis": "market",
+  "aden_usd_buy": 1558,
+  "aden_usd_sell": 1573,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 413,
+  "source": "عدن تايم",
+  "source_url": "https://www.aden-tm.net/news/380346",
+  "source_stamp": "الخميس 10 ديسمبر 2026 - 09:45 ص بتوقيت عدن",
+  "verified_me": true,
+  "note": "تمهيد أرشيفي أُضيف في 15 ديسمبر؛ الأرقام من صفحة عدن تايم نفسها لذلك اليوم"
+ },
+ {
+  "date": "2026-12-11",
+  "aden_basis": "market",
+  "aden_usd_buy": 1558,
+  "aden_usd_sell": 1573,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 413,
+  "source": "عدن تايم",
+  "source_url": "https://www.aden-tm.net/news/380418",
+  "source_stamp": "الجمعة 11 ديسمبر 2026 - 07:32 م بتوقيت عدن",
+  "verified_me": true,
+  "note": "تمهيد أرشيفي أُضيف في 15 ديسمبر؛ الأرقام من صفحة عدن تايم نفسها لذلك اليوم"
+ },
+ {
+  "date": "2026-12-12",
+  "aden_basis": "market",
+  "aden_usd_buy": 1558,
+  "aden_usd_sell": 1573,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 413,
+  "source": "عدن تايم",
+  "source_url": "https://www.aden-tm.net/news/380442",
+  "source_stamp": "السبت 12 ديسمبر 2026 - 09:45 ص بتوقيت عدن",
+  "verified_me": true,
+  "note": "تمهيد أرشيفي أُضيف في 15 ديسمبر؛ الأرقام من صفحة عدن تايم نفسها لذلك اليوم"
+ },
+ {
+  "date": "2026-12-13",
+  "aden_basis": "market",
+  "aden_usd_buy": 1558,
+  "aden_usd_sell": 1573,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 413,
+  "source": "عدن تايم",
+  "source_url": "https://www.aden-tm.net/news/380550",
+  "source_stamp": "الأحد 13 ديسمبر 2026 - 07:50 م بتوقيت عدن",
+  "verified_me": true,
+  "note": "تمهيد أرشيفي أُضيف في 15 ديسمبر؛ الأرقام من صفحة عدن تايم نفسها لذلك اليوم"
+ },
+ {
+  "date": "2026-12-14",
+  "aden_basis": "market",
+  "aden_usd_buy": 1558,
+  "aden_usd_sell": 1573,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 413,
+  "source": "عدن تايم",
+  "source_url": "https://www.aden-tm.net/news/380586",
+  "source_stamp": "الإثنين 14 ديسمبر 2026 - 09:56 ص بتوقيت عدن",
+  "verified_me": true,
+  "note": "تمهيد أرشيفي أُضيف في 15 ديسمبر؛ الأرقام من صفحة عدن تايم نفسها لذلك اليوم"
+ },
+ {
+  "date": "2026-12-15",
+  "aden_basis": "market",
+  "aden_usd_buy": 1559,
+  "aden_usd_sell": 1576,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 414,
+  "source": "متوسط خمسة مصادر: عدن تايم، منبر عدن، المشهد اليمني، تهامة 24، بقش",
+  "source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "source_stamp": "13:19 مساءً",
+  "verified_me": true,
+  "bulletin_post": 79,
+  "note": "متوسط 1558.60/1576.40 و410.00/413.67؛ لوحة الكريمي 1,615/1,630 في تذييل الكرت فقط"
+ }
+]
