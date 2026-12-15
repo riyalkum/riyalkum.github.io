@@ -252,7 +252,7 @@ footer{margin:34px 0 0;padding:30px 0 40px;border-top:1px solid rgba(242,185,27,
       <span class="kicker"><i class="live"></i> تحديث يومي</span>
       <h1>ريالكم</h1>
       <div class="tagline">أسعار الصرف والذهب اليومية في اليمن</div>
-      <div class="date-pill" id="datePill">📅 الثلاثاء 15 ديسمبر 2026 · ٦ رجب ١٤٤٨هـ</div>
+      <div class="date-pill" id="datePill">📅 الثلاثاء ١٥ ديسمبر ٢٠٢٦ · ٦ رجب ١٤٤٨هـ</div>
       <div class="hook" id="hookLine"></div>
       <div class="ticker" id="ticker">استقرار في الصرف لليوم التاسع: عدن 1,630 و428، صنعاء 536؛ الذهب يتراجع قليلاً مع الأونصة 3,693$ (قراءة 7:04 صباحاً)</div>
       <div class="cta">
@@ -406,8 +406,13 @@ function render(d){
   RATES = d;
   try{
     const hj = (d.hijri && d.hijri.ar) ? (' · ' + d.hijri.ar) : '';
-    const dt = new Date(d.date + 'T12:00:00+03:00');
-    $('datePill').textContent = '📅 ' + dt.toLocaleDateString('ar-YE-u-nu-latn',{weekday:'long', year:'numeric', month:'long', day:'numeric'}) + hj;
+    const DAYS_AR = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
+    const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    const arD = s => String(s).replace(/[0-9]/g, c => '٠١٢٣٤٥٦٧٨٩'[c]);
+    const p = String(d.date || '').split('-').map(Number);
+    const wd = new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay();
+    const idx = (wd + 6) % 7;
+    $('datePill').textContent = '📅 ' + DAYS_AR[idx] + ' ' + arD(p[2]) + ' ' + MONTHS_AR[p[1]-1] + ' ' + arD(p[0]) + hj;
   }catch(e){ $('datePill').textContent = d.date || ''; }
   $('ticker').textContent = d.movement || '';
   $('hookLine').textContent = d.hook || '';

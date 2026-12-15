@@ -15,15 +15,19 @@ def fmt(v, rng=None):
 def setid(h, i, text):
     return re.sub(r'(id="%s"[^>]*>)[^<]*(<)' % i, lambda m: m.group(1)+text+m.group(2), h, count=1)
 
-DAYS = ['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
+DAYS = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
 MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
 dt = datetime.date.fromisoformat(d['date'])
 date_ar = f'{DAYS[dt.weekday()]} {dt.day} {MONTHS[dt.month-1]} {dt.year}'
+# the visible date line is written exactly as the channel writes it: Arabic-Indic digits, same words
+def _ar_digits(x):
+    return ''.join('٠١٢٣٤٥٦٧٨٩'[int(c)] if c.isdigit() else c for c in str(x))
+date_ar_disp = _ar_digits(date_ar)
 # Hijri date: read from rates.json only, never computed here.
 hijri_ar = (d.get('hijri') or {}).get('ar')
 if not hijri_ar:
     raise SystemExit('rates.json has no hijri.ar — refusing to build the site date line without the Hijri date')
-date_ar_full = date_ar + ' · ' + hijri_ar
+date_ar_full = date_ar_disp + ' · ' + hijri_ar
 
 s, a, g = d['sanaa'], d['aden'], d['gold']
 html = setid(html, 'datePill', '📅 ' + date_ar_full)
