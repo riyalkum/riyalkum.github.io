@@ -137,16 +137,16 @@
  {
   "date": "2026-12-16",
   "source": "تهامة 24",
-  "url": "https://tihama24.com/local",
-  "stamp": "آخر نشرة صرف ١٥ ديسمبر",
-  "usd_buy": null,
-  "usd_sell": null,
-  "sar_buy": null,
-  "sar_sell": null,
+  "url": "https://tihama24.com/local/461091",
+  "stamp": "16 ديسمبر (قراءة مسائية)",
+  "usd_buy": 1558,
+  "usd_sell": 1582,
+  "sar_buy": 410,
+  "sar_sell": 415,
   "group": "market",
   "included_in_average": false,
   "verified_me": true,
-  "note": "لم تنشر قراءة ١٦ ديسمبر حتى ١١:١٠"
+  "note": "نشرت بعد الظهر؛ لم تُبنَ منها نشرة لأن المصادر الخمسة لم تكتمل"
  },
  {
   "date": "2026-12-16",
@@ -165,16 +165,16 @@
  {
   "date": "2026-12-16",
   "source": "منبر عدن",
-  "url": "https://manbaraden.com/",
-  "stamp": "لم يحدّث صفحة الصرف",
-  "usd_buy": null,
-  "usd_sell": null,
-  "sar_buy": null,
-  "sar_sell": null,
+  "url": "https://manbaraden.com/posts/51821",
+  "stamp": "11:31 صباحاً",
+  "usd_buy": 1553,
+  "usd_sell": 1571,
+  "sar_buy": 410,
+  "sar_sell": 413,
   "group": "market",
   "included_in_average": false,
   "verified_me": true,
-  "note": "لا صفحة صرف بتاريخ ١٦ ديسمبر حتى ١١:١٠"
+  "note": "نشرت بعد نشرة الصباح؛ نفس الملاحظة"
  },
  {
   "date": "2026-12-16",
