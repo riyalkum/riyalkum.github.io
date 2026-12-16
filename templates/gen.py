@@ -29,6 +29,7 @@ def _fmt_sar(n):
     x = float(n)
     return f"{x:,.2f}" if x != int(x) else f"{int(x):,}"
 GOLD_BASIS = ""   # e.g. "3,736$ — 18:35": ounce basis printed on the card face when set
+ADEN_STALE_NOTE = ""   # e.g. "عدن: قراءة ١٥ ديسمبر": set when the Aden figures are not today's read
 GAP = "1,036"
 ADEN_USD_SELL = "2,541"
 SANAA_USD_SELL = "1,505"
@@ -159,7 +160,8 @@ def t1_daily():
     city_card(img, (MARGIN, top, MARGIN + cw, top + ch), "عدن", USD["aden"], SAR["aden"])
     gold_strip(img, w, top + ch + 50, h=140)
     _basis = (f"الأونصة {GOLD_BASIS} · " if GOLD_BASIS else "")
-    footer_bar(img, w, h, note=_basis + "جميع الأسعار استرشادية")
+    _tail = ADEN_STALE_NOTE or "جميع الأسعار استرشادية"
+    footer_bar(img, w, h, note=_basis + _tail)
     img.convert("RGB").save(f"{OUT}/t1_daily_square.png")
     return img
 
