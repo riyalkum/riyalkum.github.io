@@ -120,6 +120,10 @@ def main():
     reads = {"sanaa": sanaa_read or date, "aden": aden_read or date}
 
     data = {
+        # تاريخ النشرة بصيغة ISO، بنفس قيمة date في rates.json.
+        # القالب يقارن به تاريخ قراءة كل مدينة صراحةً، فلا يعتمد على أن المحرك
+        # يكتب readAden/readSanaa بشرط «أقدم من النشرة» وحده.
+        "date": date,
         "texts": texts,
         "reads": reads,
         "sanaa": {
