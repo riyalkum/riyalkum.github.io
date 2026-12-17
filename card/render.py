@@ -157,6 +157,11 @@ def main():
             values,
         )
         page.evaluate("(t) => { RK_APP.setType(t); RK_APP.setMode('square'); }", args.type)
+        # the data file's own date and per-city read dates, so the painter can compare them
+        page.evaluate(
+            "(d) => { window.RK_DATE = d.date || ''; window.RK_READS = d.reads || null; }",
+            {"date": data.get("date"), "reads": data.get("reads")},
+        )
 
         collected = page.evaluate("() => RK_APP.collect()")
         if args.type == "explain":

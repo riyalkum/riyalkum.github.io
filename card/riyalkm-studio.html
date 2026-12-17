@@ -669,7 +669,7 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
         });
 
         /* change chip */
-        if (!String((ci === 0 ? T.readSanaa : T.readAden) || '').trim()) {   /* stale read: no chip, the badge carries its date */
+        if (!d.date || (d.reads && (ci === 0 ? d.reads.sanaa : d.reads.aden) === d.date)) {   /* chip only for a read from the bulletin's own day */
         var raw = String(r.chg == null ? '' : r.chg).trim();
         var num = parseFloat(raw);
         var isNum = raw !== '' && !isNaN(num);
@@ -1285,6 +1285,7 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
           sell: v('t_lbl_sell'), buy: v('t_lbl_buy'), handle: v('t_handle'),
           readSanaa: v('r_read_sanaa'), readAden: v('r_read_aden')
         },
+        date: (window.RK_DATE || ''), reads: (window.RK_READS || null),
         sanaa: { USD: { sell: v('s_usd_sell'), buy: v('s_usd_buy'), chg: v('s_usd_chg') },
                  SAR: { sell: v('s_sar_sell'), buy: v('s_sar_buy'), chg: v('s_sar_chg') } },
         aden: { USD: { sell: v('a_usd_sell'), buy: v('a_usd_buy'), chg: v('a_usd_chg') },
