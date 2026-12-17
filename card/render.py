@@ -120,6 +120,14 @@ def main():
 
     field_map = EXPLAIN_FIELDS if args.type == "explain" else FIELDS
     values = {dom_id: lookup(data, path) for path, dom_id in field_map}
+    if args.type == "rates":
+        # optional: a city's read date, shown on the card only when it is older than the bulletin
+        texts = data.get("texts") or {}
+        for key, dom_id in (("readSanaa", "r_read_sanaa"), ("readAden", "r_read_aden")):
+            val = texts.get(key) or ""
+            if not isinstance(val, str):
+                die(2, "texts.%s must be a string when present" % key)
+            values[dom_id] = val.strip()
 
     html_path = pathlib.Path(args.html)
     if not html_path.is_file():

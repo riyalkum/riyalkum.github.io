@@ -158,6 +158,12 @@ input:focus { outline: 0; border-color: #BA8E3C; box-shadow: 0 0 0 3px rgba(186,
       <label>اسم الحساب في التذييل
         <input id="t_handle" type="text" dir="ltr">
       </label>
+      <label>تاريخ قراءة صنعاء (اتركه فارغاً إن كانت قراءة اليوم)
+        <input id="r_read_sanaa" type="text">
+      </label>
+      <label>تاريخ قراءة عدن (اتركه فارغاً إن كانت قراءة اليوم)
+        <input id="r_read_aden" type="text">
+      </label>
       <p class="hint">يظهر أسفل البوست، والشعار العربي ما يتغيّر.</p>
     </div>
 
@@ -616,6 +622,31 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
         ctx.strokeStyle = C.line; ctx.lineWidth = 2.5; ctx.stroke();
         ctx.restore();
       })(city.wave);
+
+      /* read-date pill: only when this city's numbers come from an older read */
+      (function () {
+        var rd = (ci === 0 ? T.readSanaa : T.readAden) || '';
+        rd = String(rd).trim();
+        if (!rd) return;
+        var size = Math.round(L.sizes.currency * 0.8), padX = 14, padY = 7;
+        ctx.save();
+        ctx.font = fontStr(size, 700, 'Cairo');
+        var tw = ctx.measureText(rd).width;
+        ctx.restore();
+        var pw = tw + padX * 2, ph = size + padY * 2;
+        var px = city.title.x, py = city.wave[1] - ph - 8;
+        if (py < city.title.y + city.title.h + 6) {
+          /* not enough room under the name: sit on the name's line, at the card's inner edge */
+          px = city.head[0] + city.head[2] - 21 - pw;
+          py = city.title.y + (city.title.h - ph) / 2;
+        }
+        ctx.fillStyle = 'rgba(7,26,45,0.82)';
+        rr(ctx, px, py, pw, ph, ph / 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(216,174,82,0.85)'; ctx.lineWidth = 1.5;
+        rr(ctx, px + 0.75, py + 0.75, pw - 1.5, ph - 1.5, ph / 2); ctx.stroke();
+        drawText(ctx, rd, { x: px, y: py, w: pw, h: ph, size: size, weight: 700, family: 'Cairo',
+          color: '#E8C87E', align: 'center', dir: 'rtl' });
+      })();
 
       /* rate blocks */
       city.rates.forEach(function (R, ri) {
@@ -1249,7 +1280,8 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
           headline: v('f_headline'), hijri: v('f_hijri'), gregorian: v('f_greg'),
           citySanaa: v('t_city_sanaa'), cityAden: v('t_city_aden'),
           curUSD: v('t_cur_usd'), curSAR: v('t_cur_sar'),
-          sell: v('t_lbl_sell'), buy: v('t_lbl_buy'), handle: v('t_handle')
+          sell: v('t_lbl_sell'), buy: v('t_lbl_buy'), handle: v('t_handle'),
+          readSanaa: v('r_read_sanaa'), readAden: v('r_read_aden')
         },
         sanaa: { USD: { sell: v('s_usd_sell'), buy: v('s_usd_buy'), chg: v('s_usd_chg') },
                  SAR: { sell: v('s_sar_sell'), buy: v('s_sar_buy'), chg: v('s_sar_chg') } },
