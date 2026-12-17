@@ -252,7 +252,7 @@ footer{margin:34px 0 0;padding:30px 0 40px;border-top:1px solid rgba(242,185,27,
       <span class="kicker"><i class="live"></i> تحديث يومي</span>
       <h1>ريالكم</h1>
       <div class="tagline">أسعار الصرف والذهب اليومية في اليمن</div>
-      <div class="date-pill" id="datePill">📅 الخميس ١٧ ديسمبر ٢٠٢٦ · ٨ رجب ١٤٤٨هـ</div>
+      <div class="date-pill" id="datePill">📅 الخميس ١٧ ديسمبر ٢٠٢٦ · ٨ رجب ١٤٤٨ هـ</div>
       <div class="hook" id="hookLine"></div>
       <div class="ticker" id="ticker">الدولار: صنعاء 534 / 536 · عدن (آخر قراءة متحققة ١٥ ديسمبر): 1,559 / 1,576 · الذهب عيار ٢١: صنعاء 55,700، عدن 163,600</div>
       <div class="cta">
@@ -378,7 +378,7 @@ footer{margin:34px 0 0;padding:30px 0 40px;border-top:1px solid rgba(242,185,27,
 </div>
 
 <script>
-const FALLBACK = {"date": "2026-12-17", "updated_at": "2026-12-17T11:02:00+03:00", "sanaa": {"usd": {"buy": 534, "sell": 536, "range": null}, "sar": {"buy": 139.9, "sell": 140.2, "range": null}}, "aden": {"usd": {"buy": 1559, "sell": 1576, "range": null}, "sar": {"buy": 410, "sell": 414, "range": null}}, "gold": {"oz_usd": 3680.33, "aden": {"k21": 163600, "k18": 140200}, "sanaa": {"k21": 55700, "k18": 47700}, "unit": "yer_per_gram"}, "aden_label": "سوق عدن", "sanaa_label": "", "movement": "الدولار: صنعاء 534 / 536 · عدن (آخر قراءة متحققة ١٥ ديسمبر): 1,559 / 1,576 · الذهب عيار ٢١: صنعاء 55,700، عدن 163,600", "note": "أسعار استرشادية من السوق الموازي، قد تختلف من صراف لآخر.", "hook": "نشرة الخميس: صنعاء 536 — وعدن بانتظار قراءة اليوم", "hijri": {"iso": "1448-07-08", "ar": "٨ رجب ١٤٤٨هـ", "method": "Umm al-Qura (Aladhan HJCoSA)"}};
+const FALLBACK = {"date": "2026-12-17", "updated_at": "2026-12-17T11:02:00+03:00", "sanaa": {"usd": {"buy": 534, "sell": 536, "range": null}, "sar": {"buy": 139.9, "sell": 140.2, "range": null}}, "aden": {"usd": {"buy": 1559, "sell": 1576, "range": null}, "sar": {"buy": 410, "sell": 414, "range": null}}, "gold": {"oz_usd": 3680.33, "aden": {"k21": 163600, "k18": 140200}, "sanaa": {"k21": 55700, "k18": 47700}, "unit": "yer_per_gram"}, "aden_label": "سوق عدن", "sanaa_label": "", "movement": "الدولار: صنعاء 534 / 536 · عدن (آخر قراءة متحققة ١٥ ديسمبر): 1,559 / 1,576 · الذهب عيار ٢١: صنعاء 55,700، عدن 163,600", "note": "أسعار استرشادية من السوق الموازي، قد تختلف من صراف لآخر.", "hook": "نشرة الخميس: صنعاء 536 — وعدن بانتظار قراءة اليوم", "hijri": {"iso": "1448-07-08", "ar": "٨ رجب ١٤٤٨ هـ", "method": "Umm al-Qura (Aladhan HJCoSA)"}};
 const $ = id => document.getElementById(id);
 let RATES = null;
 function fmt(v, range){

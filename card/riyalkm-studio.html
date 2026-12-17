@@ -669,6 +669,7 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
         });
 
         /* change chip */
+        if (!String((ci === 0 ? T.readSanaa : T.readAden) || '').trim()) {   /* stale read: no chip, the badge carries its date */
         var raw = String(r.chg == null ? '' : r.chg).trim();
         var num = parseFloat(raw);
         var isNum = raw !== '' && !isNaN(num);
@@ -691,6 +692,7 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
           x: R.change.x, y: cyy, w: cw, h: ch, dir: 'ltr',
           size: L.sizes.change, weight: 800, family: 'Inter', color: col, align: 'center'
         });
+        }
 
         /* sell row: gold pill + big gradient number */
         var st = R.sellTag, sc = R.sellCell;
