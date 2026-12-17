@@ -115,8 +115,13 @@ def main():
     def cell(city, cur_key, side):
         return num(R[city][cur_key][side])
 
+    # تاريخ قراءة كل مدينة بصيغة يقرأها القالب، حتى يقرر هو إظهار شريط التغيّر أو حجبه.
+    # null يعني أن قراءة المدينة من يوم النشرة نفسه.
+    reads = {"sanaa": sanaa_read or date, "aden": aden_read or date}
+
     data = {
         "texts": texts,
+        "reads": reads,
         "sanaa": {
             "USD": {"sell": cell("sanaa", "usd", "sell"), "buy": cell("sanaa", "usd", "buy"),
                     "chg": chg(R["sanaa"]["usd"]["sell"], (sa_prev or {}).get("sanaa_usd_sell")) or "0"},
