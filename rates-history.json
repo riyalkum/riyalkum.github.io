@@ -460,6 +460,9 @@
   "aden_basis": "stale-market",
   "aden_source": "آخر قراءة متحققة: متوسط خمسة مصادر ١٥ ديسمبر",
   "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_basis": "unverified",
+  "sanaa_read_date": "2026-12-17",
+  "sanaa_note": "قراءة ١٨ ديسمبر غير مُثبتة — الرقم من آخر قراءة مُثبتة (١٧ ديسمبر)"
  }
 ]

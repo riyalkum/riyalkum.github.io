@@ -56,5 +56,7 @@
   "aden_source": "آخر قراءة متحققة: متوسط خمسة مصادر ١٥ ديسمبر",
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
   "state_line": "حالة السوق: الدولار قيد التحقق من مصدر ثالث — لا رقم دولار اليوم",
-  "aden_stale": true
+  "aden_stale": true,
+  "sanaa_verified": false,
+  "sanaa_unverified_note": "قراءة صنعاء ليوم ١٨ ديسمبر غير مُثبتة: المشهد 532/535 بتاريخه، وعدن تايم 522/524، ولا مصدر مؤرَّخ مستقل على نفس أساس السوق. الرقم 534/536 المعروض هو آخر قراءة مُثبتة بتاريخ ١٧ ديسمبر، لا قراءة اليوم."
 }
