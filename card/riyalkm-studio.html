@@ -669,7 +669,10 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
         });
 
         /* change chip */
-        if (!d.date || (d.reads && (ci === 0 ? d.reads.sanaa : d.reads.aden) === d.date)) {   /* chip only for a read from the bulletin's own day */
+        /* chip only when this city's read is the bulletin's own day; a badge always wins, and
+           data with no reads/date keeps the old behaviour (chip drawn) */
+        var sameDay = (!d.reads || !d.date) ? true : ((ci === 0 ? d.reads.sanaa : d.reads.aden) === d.date);
+        if (sameDay && !String((ci === 0 ? T.readSanaa : T.readAden) || '').trim()) {
         var raw = String(r.chg == null ? '' : r.chg).trim();
         var num = parseFloat(raw);
         var isNum = raw !== '' && !isNaN(num);
