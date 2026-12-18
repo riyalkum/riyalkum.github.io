@@ -1009,6 +1009,22 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
     panels.forEach(function (p, ci) {
       panelBox(ctx, p);
       cityHead(ctx, ix, ci, names[ci], IMG, keys[ci]);
+      /* a city whose numbers come from an older read says so, on the panel itself */
+      (function () {
+        var rd = String((ci === 0 ? d.readSanaa : d.readAden) || '').trim();
+        if (!rd) return;
+        var size = 20, padX = 14, padY = 7;
+        ctx.save(); ctx.font = fontStr(size, 700, 'Cairo');
+        var tw = ctx.measureText(rd).width; ctx.restore();
+        var pw = tw + padX * 2, ph = size + padY * 2;
+        var px = p.x + 21, py = p.y + 80;
+        ctx.fillStyle = 'rgba(7,26,45,0.82)';
+        rr(ctx, px, py, pw, ph, ph / 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(216,174,82,0.85)'; ctx.lineWidth = 1.5;
+        rr(ctx, px + 0.75, py + 0.75, pw - 1.5, ph - 1.5, ph / 2); ctx.stroke();
+        drawText(ctx, rd, { x: px, y: py, w: pw, h: ph, size: size, weight: 700, family: 'Cairo',
+          color: '#E8C87E', align: 'center', dir: 'rtl' });
+      })();
       for (var ri = 0; ri < 2; ri++) {
         var k = ci * 2 + ri;
         if (ri === 1 && rows[ci]) {
@@ -1294,6 +1310,7 @@ const RK_TYPES = {"gold": {"values": ["g_sanaa_k21", "g_sanaa_k18", "g_aden_k21"
     },
     gold: function () {
       return {
+        readSanaa: ((window.RK_READLBL || {}).sanaa || ''), readAden: ((window.RK_READLBL || {}).aden || ''),
         sanaa: { k21: v('g_sanaa_k21'), k18: v('g_sanaa_k18') },
         aden: { k21: v('g_aden_k21'), k18: v('g_aden_k18') },
         ounce: v('g_ounce'),

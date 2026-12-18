@@ -59,6 +59,25 @@ EXPLAIN_FIELDS = [
     (("handle",), "x_handle"),
 ]
 
+GOLD_FIELDS = [
+    (("headline",), "g_headline"),
+    (("subtitle",), "g_subtitle"),
+    (("hijri",), "g_hijri"),
+    (("gregorian",), "g_greg"),
+    (("citySanaa",), "g_city_sanaa"),
+    (("cityAden",), "g_city_aden"),
+    (("goldLabel21",), "g_lbl21"),
+    (("goldLabel18",), "g_lbl18"),
+    (("ounceLabel",), "g_ounce_label"),
+    (("ounceUnit",), "g_ounce_unit"),
+    (("handle",), "g_handle"),
+    (("sanaa", "k21"), "g_sanaa_k21"),
+    (("sanaa", "k18"), "g_sanaa_k18"),
+    (("aden", "k21"), "g_aden_k21"),
+    (("aden", "k18"), "g_aden_k18"),
+    (("ounce",), "g_ounce"),
+]
+
 SIZE = {"square": (1080, 1080), "story": (1080, 1920)}
 
 
@@ -106,7 +125,7 @@ def main():
     ap.add_argument("--out", required=True, help="output PNG path")
     ap.add_argument("--mode", default="square", choices=sorted(SIZE))
     ap.add_argument("--html", default=str(STUDIO), help="studio html (default: approved build)")
-    ap.add_argument("--type", default="rates", choices=("rates", "explain"),
+    ap.add_argument("--type", default="rates", choices=("rates", "explain", "gold"),
                     help="card type: rates (default) or explain")
     args = ap.parse_args()
 
@@ -118,7 +137,8 @@ def main():
     except Exception as exc:
         die(2, "data file is not valid JSON: " + str(exc))
 
-    field_map = EXPLAIN_FIELDS if args.type == "explain" else FIELDS
+    field_map = (EXPLAIN_FIELDS if args.type == "explain"
+                 else GOLD_FIELDS if args.type == "gold" else FIELDS)
     values = {dom_id: lookup(data, path) for path, dom_id in field_map}
     if args.type == "rates":
         # optional: a city's read date, shown on the card only when it is older than the bulletin
@@ -159,8 +179,8 @@ def main():
         page.evaluate("(t) => { RK_APP.setType(t); RK_APP.setMode('square'); }", args.type)
         # the data file's own date and per-city read dates, so the painter can compare them
         page.evaluate(
-            "(d) => { window.RK_DATE = d.date || ''; window.RK_READS = d.reads || null; }",
-            {"date": data.get("date"), "reads": data.get("reads")},
+            "(d) => { window.RK_DATE = d.date || ''; window.RK_READS = d.reads || null; window.RK_READLBL = d.labels || null; }",
+            {"date": data.get("date"), "reads": data.get("reads"), "labels": data.get("readLabels")},
         )
 
         collected = page.evaluate("() => RK_APP.collect()")
@@ -173,6 +193,12 @@ def main():
                         if i >= len(pts) or not (pts[i] or "").strip()]
             if missing:
                 die(2, "the studio returned empty explain field(s): " + ", ".join(missing))
+            data_url = page.evaluate("(mode) => RK_APP.exportDataURL(mode)", args.mode)
+            browser.close()
+            _write(data_url, args)
+            return
+
+        if args.type == "gold":
             data_url = page.evaluate("(mode) => RK_APP.exportDataURL(mode)", args.mode)
             browser.close()
             _write(data_url, args)
