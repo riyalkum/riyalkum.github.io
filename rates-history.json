@@ -438,5 +438,28 @@
   "aden_source": "آخر قراءة متحققة: متوسط خمسة مصادر ١٥ ديسمبر",
   "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+ },
+ {
+  "date": "2026-12-18",
+  "aden_usd_sell": 1576,
+  "sanaa_usd_sell": 536,
+  "gold21_sanaa": 55400,
+  "gold21_aden": 163000,
+  "aden_sar_sell": 414,
+  "sanaa_sar_sell": 140.2,
+  "hook_type": "gap",
+  "aden_usd_buy": 1559,
+  "sanaa_usd_buy": 534,
+  "aden_sar_buy": 410,
+  "sanaa_sar_buy": 139.9,
+  "gold18_aden": 139700,
+  "gold18_sanaa": 47500,
+  "oz_usd": 3677,
+  "read_time": "07:03",
+  "source_line": "(بيانات السوق 07:03 صباحاً)",
+  "aden_basis": "stale-market",
+  "aden_source": "آخر قراءة متحققة: متوسط خمسة مصادر ١٥ ديسمبر",
+  "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
  }
 ]
