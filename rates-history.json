@@ -492,5 +492,27 @@
   "aden_read_date": "2026-12-19",
   "gold_basis_date": "card-11:03",
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+ },
+ {
+  "date": "2026-12-20",
+  "aden_usd_sell": 1576,
+  "sanaa_usd_sell": 534,
+  "gold21_sanaa": 54900,
+  "gold21_aden": 162200,
+  "aden_sar_sell": 414,
+  "sanaa_sar_sell": 140.4,
+  "hook_type": "day",
+  "aden_usd_buy": 1561,
+  "sanaa_usd_buy": 532,
+  "aden_sar_buy": 410,
+  "sanaa_sar_buy": 139.7,
+  "gold18_aden": 139000,
+  "gold18_sanaa": 47100,
+  "oz_usd": 3657,
+  "read_time": "09:45",
+  "source_line": "(بيانات السوق 09:45 صباحاً)",
+  "aden_basis": "market",
+  "aden_source": "متوسط ثلاثة مصادر مؤرخة ٢٠ ديسمبر للدولار: عدن تايم ١٥٥٨/١٥٧٣ (٠٩:٤٥)، اليمن الغد ١٥٦٨/١٥٧٩، المشهد اليمني ١٥٥٦/١٥٧٧.",
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
  }
 ]

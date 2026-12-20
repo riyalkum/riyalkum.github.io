@@ -77,5 +77,31 @@
   "verified_me": true,
   "bulletin_post": 79,
   "note": "متوسط 1558.60/1576.40 و410.00/413.67؛ لوحة الكريمي 1,615/1,630 في تذييل الكرت فقط"
+ },
+ {
+  "date": "2026-12-19",
+  "aden_basis": "market",
+  "aden_usd_buy": 1561,
+  "aden_usd_sell": 1579,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 414,
+  "source": "متوسط ثلاثة مصادر مؤرخة ١٩ ديسمبر: تهامة 24، المشهد اليمني، اليمن الغد",
+  "source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "source_stamp": "16:25 مساءً",
+  "verified_me": true,
+  "note": "الصف المنشور يوم ١٩ ديسمبر في rates.json (متوسط ثلاثة مصادر) — أُضيف في ٢٠ ديسمبر لأن السلسلة كانت تنقصه"
+ },
+ {
+  "date": "2026-12-20",
+  "aden_basis": "market",
+  "aden_usd_buy": 1561,
+  "aden_usd_sell": 1576,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 414,
+  "source": "متوسط ثلاثة مصادر مؤرخة ٢٠ ديسمبر للدولار: عدن تايم ١٥٥٨/١٥٧٣ (٠٩:٤٥)، اليمن الغد ١٥٦٨/١٥٧٩، المشهد اليمني ١٥٥٦/١٥٧٧.",
+  "source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "source_stamp": "09:45 صباحاً",
+  "verified_me": true,
+  "note": "الدولار متوسط ثلاثة مصادر مؤرخة اليوم؛ السعودي آخر قراءة متحققة (مصدران مؤهلان فقط)"
  }
 ]
