@@ -514,5 +514,31 @@
   "aden_basis": "market",
   "aden_source": "متوسط ثلاثة مصادر مؤرخة ٢٠ ديسمبر للدولار: عدن تايم ١٥٥٨/١٥٧٣ (٠٩:٤٥)، اليمن الغد ١٥٦٨/١٥٧٩، المشهد اليمني ١٥٥٦/١٥٧٧.",
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+ },
+ {
+  "date": "2026-12-21",
+  "aden_usd_sell": 1576,
+  "sanaa_usd_sell": 534,
+  "gold21_sanaa": 54800,
+  "gold21_aden": 161900,
+  "aden_sar_sell": 414,
+  "sanaa_sar_sell": 140.4,
+  "hook_type": "gold_and_last_verified",
+  "aden_usd_buy": 1561,
+  "sanaa_usd_buy": 532,
+  "aden_sar_buy": 410,
+  "sanaa_sar_buy": 139.7,
+  "gold18_aden": 138800,
+  "gold18_sanaa": 47000,
+  "oz_usd": 3651,
+  "read_time": "10:58",
+  "source_line": "(بيانات السوق 10:58 صباحاً)",
+  "aden_basis": "stale-market",
+  "aden_source": "آخر قراءة متحققة ٢٠ ديسمبر (متوسط ثلاثة مصادر ذلك اليوم)",
+  "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_basis": "unverified",
+  "sanaa_read_date": "2026-12-19",
+  "sanaa_note": "لا قراءة مؤرخة اليوم: مصدران فقط (المشهد ٥٣٢/٥٣٥، اليمن الغد ٥٣٠/٥٣٣)؛ الرقم من ١٩ ديسمبر"
  }
 ]
