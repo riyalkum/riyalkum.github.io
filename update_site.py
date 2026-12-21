@@ -87,3 +87,23 @@ if sm.exists():
     t = re.sub(r'(<lastmod>)[^<]*(</lastmod>)', lambda m: m.group(1)+d['date']+m.group(2), t)
     sm.write_text(t, encoding='utf-8')
 print('synced', d['date'])
+
+# IndexNow ping — the growth lab's patch, applied verbatim on 21 Dec (parent's relay).
+# Runs in a thread with a 3 second cap and swallows every error, so it cannot break or
+# delay the publish. The key file 098c5ce0c2cf5b0e806ea492dc1bf523.txt must stay at the
+# repo root: IndexNow rejects the request when its contents do not match its name.
+
+def _indexnow_ping():
+    try:
+        import json as _json, urllib.request as _ur
+        _k = "098c5ce0c2cf5b0e806ea492dc1bf523"
+        _body = _json.dumps({"host": "riyalkum.github.io", "key": _k,
+            "keyLocation": "https://riyalkum.github.io/" + _k + ".txt",
+            "urlList": ["https://riyalkum.github.io/"]}).encode()
+        _ur.urlopen(_ur.Request("https://api.indexnow.org/indexnow", data=_body,
+            headers={"Content-Type": "application/json; charset=utf-8"}, method="POST"),
+            timeout=5).read()
+    except Exception:
+        pass
+import threading as _threading
+_t = _threading.Thread(target=_indexnow_ping, daemon=True); _t.start(); _t.join(3)
