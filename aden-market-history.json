@@ -103,5 +103,17 @@
   "source_stamp": "09:45 صباحاً",
   "verified_me": true,
   "note": "الدولار متوسط ثلاثة مصادر مؤرخة اليوم؛ السعودي آخر قراءة متحققة (مصدران مؤهلان فقط)"
+ },
+ {
+  "date": "2026-12-23",
+  "aden_basis": "market",
+  "aden_usd_buy": 1556,
+  "aden_usd_sell": 1578,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 414.5,
+  "source": "متوسط ثلاثة مصادر مؤرخة ٢٣ ديسمبر (المشهد، تهامة، منبر عدن)",
+  "source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "source_stamp": "10:55 صباحاً",
+  "verified_me": true
  }
 ]
