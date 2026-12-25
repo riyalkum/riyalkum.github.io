@@ -81,11 +81,18 @@ html = re.sub(r'("dateModified":\s*")[^"]*(")', lambda m: m.group(1)+iso+m.group
 html = re.sub(r'(<title>)[^<]*(</title>)', lambda m: m.group(1)+f'أسعار الصرف في اليمن اليوم {date_ar} | سعر الدولار والذهب – ريالكم'+m.group(2), html, count=1)
 (root/'index.html').write_text(html, encoding='utf-8')
 
-sm = root/'sitemap.xml'
-if sm.exists():
-    t = sm.read_text(encoding='utf-8')
-    t = re.sub(r'(<lastmod>)[^<]*(</lastmod>)', lambda m: m.group(1)+d['date']+m.group(2), t)
-    sm.write_text(t, encoding='utf-8')
+# sitemap.xml and the dated archive pages are generated from rates-history.json by
+# build_archive.py. Wrapped so an archive problem can never stop the daily publish.
+try:
+    import subprocess, sys as _sys
+    _r = subprocess.run([_sys.executable, str(root/'build_archive.py')],
+                        capture_output=True, text=True, timeout=120)
+    if _r.returncode == 0:
+        print(_r.stdout.strip())
+    else:
+        print('archive build failed:', (_r.stderr or '').strip()[-400:])
+except Exception as _e:
+    print('archive build failed:', _e)
 print('synced', d['date'])
 
 # IndexNow ping — the growth lab's patch, applied verbatim on 21 Dec (parent's relay).
@@ -97,9 +104,10 @@ def _indexnow_ping():
     try:
         import json as _json, urllib.request as _ur
         _k = "098c5ce0c2cf5b0e806ea492dc1bf523"
+        _locs = re.findall(r'<loc>([^<]+)</loc>', (root/'sitemap.xml').read_text(encoding='utf-8'))
         _body = _json.dumps({"host": "riyalkum.github.io", "key": _k,
             "keyLocation": "https://riyalkum.github.io/" + _k + ".txt",
-            "urlList": ["https://riyalkum.github.io/"]}).encode()
+            "urlList": _locs[:10000] or ["https://riyalkum.github.io/"]}).encode()
         _ur.urlopen(_ur.Request("https://api.indexnow.org/indexnow", data=_body,
             headers={"Content-Type": "application/json; charset=utf-8"}, method="POST"),
             timeout=5).read()
