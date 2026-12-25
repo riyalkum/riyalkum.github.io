@@ -170,8 +170,10 @@ def page(rows, i, today, rates):
         stale = stale_a if city == 'aden' else stale_s
         st = 'آخر قراءة متحققة — لا تُنسب لهذا اليوم' if stale else 'الرقم المنشور في نشرة هذا اليوم'
         out.append(f"""<section class="city"><h2>{nm}</h2><p class="st">{st}</p>
-<div class="row"><span class="k">الدولار الأمريكي</span><span class="v">{num(b)} / {num(s)}<small>شراء / بيع</small></span></div>
-<div class="row"><span class="k">الريال السعودي</span><span class="v">{num(sb)} / {num(ss)}<small>شراء / بيع</small></span></div></section>""")
+<div class="row"><span class="k">الدولار الأمريكي — شراء</span><span class="v">{num(b)}<small>ريال يمني</small></span></div>
+<div class="row"><span class="k">الدولار الأمريكي — بيع</span><span class="v">{num(s)}<small>ريال يمني</small></span></div>
+<div class="row"><span class="k">الريال السعودي — شراء</span><span class="v">{num(sb)}<small>ريال يمني</small></span></div>
+<div class="row"><span class="k">الريال السعودي — بيع</span><span class="v">{num(ss)}<small>ريال يمني</small></span></div></section>""")
     out.append(f"""<section class="gold"><h2>🪙 الذهب</h2>
 <p class="oz">الأونصة عالمياً: <b>{num(e.get('oz_usd'))}</b> دولار</p>
 <div class="row"><span class="k">عيار 21 — صنعاء</span><span class="v">{num(e['gold21_sanaa'])}<small>ريال/جرام</small></span></div>
