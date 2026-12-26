@@ -115,5 +115,17 @@
   "source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
   "source_stamp": "10:55 صباحاً",
   "verified_me": true
+ },
+ {
+  "date": "2026-12-26",
+  "aden_basis": "market",
+  "aden_usd_buy": 1559,
+  "aden_usd_sell": 1576,
+  "aden_sar_buy": 410,
+  "aden_sar_sell": 413.3,
+  "source": "متوسط أربعة مصادر مؤرخة ٢٦ ديسمبر: المشهد ١٥٥٦/١٥٧٧، عدن تايم ١٥٥٨/١٥٧٣، بقش ١٥٦٨/١٥٧٩، منبر عدن ١٥٥٥/١٥٧٥",
+  "source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "source_stamp": "10:25 صباحاً",
+  "verified_me": true
  }
 ]
