@@ -6,7 +6,7 @@ Only days whose figures the price file stands behind are built: entries recorded
 basis later found wrong (mixed-source, kuraimi) are skipped, never rendered as history.
 Safe to run repeatedly; rewrites archive/ and sitemap.xml in place.
 """
-import json, html as H, pathlib, datetime
+import json, html as H, pathlib, datetime, re
 
 ROOT = pathlib.Path(__file__).parent
 SITE = 'https://riyalkum.github.io'
@@ -158,7 +158,27 @@ def page(rows, i):
             + ("".join(x for x in (
                 " عدن على آخر قراءة متحققة لا قراءة اليوم." if stale_a else "",
                 " صنعاء على آخر قراءة متحققة لا قراءة اليوم." if stale_s else ""))))
+    # Structured data for the day: an Article whose dates come from the record itself
+    # (that day's own read time, and the bulletin's own updated_at when it has one).
+    rt = str(e.get('read_time') or '').strip()
+    if not re.match(r'^\d{1,2}:\d{2}$', rt):
+        rt = '10:00'
+    hh, mm = rt.split(':')
+    published = f"{e['date']}T{int(hh):02d}:{mm}:00+03:00"
+    modified = str(e.get('updated_at') or published)
+    article = {"@type": "Article", "@id": canon + "#article", "url": canon,
+               "headline": f"أسعار الدولار والذهب في اليمن — {dd}",
+               "datePublished": published, "dateModified": modified, "inLanguage": "ar",
+               "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
+               "author": {"@id": SITE + "/#org"},
+               "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "ريالكم",
+                             "url": SITE + "/", "logo": {"@type": "ImageObject",
+                                                        "url": SITE + "/logo-512.jpg",
+                                                        "width": 512, "height": 512}},
+               "isPartOf": {"@id": SITE + "/#website"},
+               "about": ["سعر الدولار في اليمن", "سعر الذهب في اليمن", "أسعار الصرف في صنعاء وعدن"]}
     ld = {"@context": "https://schema.org", "@graph": [
+        article,
         {"@type": "WebPage", "@id": canon + "#page", "url": canon, "name": title,
          "description": desc, "inLanguage": "ar", "isPartOf": {"@id": SITE + "/#website"},
          "publisher": {"@id": SITE + "/#org"}, "datePublished": e['date'], "dateModified": e['date'],
