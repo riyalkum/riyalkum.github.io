@@ -118,33 +118,46 @@ def foot():
 </div></body></html>
 """
 
-def status(e, city, today, rates):
-    """Per-city label, from what the record itself says. Never invents a read date."""
-    rd = rates.get('read_dates') or {}
-    if e['date'] == today and rd.get(city) and rd[city] != today:
-        return 'stale', f"آخر قراءة متحققة {ar_digits(date_ar(datetime.date.fromisoformat(rd[city])))}"
+def status(e, city):
+    """Per-city label for THAT day, from that day's own record. Never invents a read date.
+
+    A page built today for a past day must use the status recorded with that day, not
+    today's rates.json: the current file only knows today's read_dates, so archived pages
+    used to lose the caveat (25 Dec wrote Sanaa as "published in this day's bulletin").
+    """
+    rd = e.get(city + '_read_date')
+    if rd:
+        if rd != e['date']:
+            return 'stale', f"آخر قراءة متحققة {ar_digits(date_ar(datetime.date.fromisoformat(rd)))}"
+        return 'current', ''
     if e.get(city + '_basis') == 'unverified':
         return 'stale', (e.get(city + '_note') or 'آخر قراءة متحققة')
     if city == 'aden' and e.get('aden_basis') == 'stale-market':
         return 'stale', (e.get('aden_source') or 'آخر قراءة متحققة')
+    # Older days carry no read date, but the hook chosen for that day's bulletin can still
+    # say a city was on a stale reading ('stale_aden'); it never says the opposite.
+    if city == 'aden' and e.get('hook_type') == 'stale_aden':
+        return 'stale', (e.get('aden_source') or e.get('aden_note') or 'آخر قراءة متحققة')
     return 'current', ''
 
 
-def page(rows, i, today, rates):
+def page(rows, i):
     e = rows[i]; dt = datetime.date.fromisoformat(e['date']); d = date_ar(dt); dd = ar_digits(d)
     a_usd_b, a_usd_s = e['aden_usd_buy'], e['aden_usd_sell']
     s_usd_b, s_usd_s = e['sanaa_usd_buy'], e['sanaa_usd_sell']
     a_sar_b, a_sar_s = e.get('aden_sar_buy'), e.get('aden_sar_sell')
     s_sar_b, s_sar_s = e.get('sanaa_sar_buy'), e.get('sanaa_sar_sell')
     canon = f"{SITE}/archive/{e['date']}/"
-    st_a, det_a = status(e, 'aden', today, rates)
-    st_s, det_s = status(e, 'sanaa', today, rates)
+    st_a, det_a = status(e, 'aden')
+    st_s, det_s = status(e, 'sanaa')
     stale_a, stale_s = st_a == 'stale', st_s == 'stale'
     title = f'أسعار الدولار والذهب في اليمن {d}: صنعاء {num(s_usd_s)} وعدن {num(a_usd_s)} – أرشيف ريالكم'
     desc = (f"أرشيف ريالكم ليوم {d}: الدولار في صنعاء {num(s_usd_b)} شراء / {num(s_usd_s)} بيع، "
             f"وفي عدن {num(a_usd_b)} شراء / {num(a_usd_s)} بيع. الذهب عيار 21: صنعاء {num(e['gold21_sanaa'])} "
             f"وعدن {num(e['gold21_aden'])} ريال للجرام."
-            + (" عدن على آخر قراءة متحققة لا قراءة اليوم." if stale_a else ""))
+            + ("".join(x for x in (
+                " عدن على آخر قراءة متحققة لا قراءة اليوم." if stale_a else "",
+                " صنعاء على آخر قراءة متحققة لا قراءة اليوم." if stale_s else ""))))
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": canon + "#page", "url": canon, "name": title,
          "description": desc, "inLanguage": "ar", "isPartOf": {"@id": SITE + "/#website"},
@@ -168,7 +181,8 @@ def page(rows, i, today, rates):
             ('sanaa', '🏙️ صنعاء', s_usd_b, s_usd_s, s_sar_b, s_sar_s),
             ('aden', '🌊 عدن', a_usd_b, a_usd_s, a_sar_b, a_sar_s)):
         stale = stale_a if city == 'aden' else stale_s
-        st = 'آخر قراءة متحققة — لا تُنسب لهذا اليوم' if stale else 'الرقم المنشور في نشرة هذا اليوم'
+        det = det_a if city == 'aden' else det_s
+        st = ((det or 'آخر قراءة متحققة') + ' — لا تُنسب لهذا اليوم') if stale else 'الرقم المنشور في نشرة هذا اليوم'
         out.append(f"""<section class="city"><h2>{nm}</h2><p class="st">{st}</p>
 <div class="row"><span class="k">الدولار الأمريكي — شراء</span><span class="v">{num(b)}<small>ريال يمني</small></span></div>
 <div class="row"><span class="k">الدولار الأمريكي — بيع</span><span class="v">{num(s)}<small>ريال يمني</small></span></div>
@@ -221,7 +235,7 @@ def main():
     keep = set()
     for i, e in enumerate(rows):
         p = adir / e['date']; p.mkdir(exist_ok=True)
-        (p / 'index.html').write_text(page(rows, i, today, rates), encoding='utf-8')
+        (p / 'index.html').write_text(page(rows, i), encoding='utf-8')
         keep.add(e['date'])
     for old in adir.iterdir():          # drop pages for days no longer buildable
         if old.is_dir() and old.name not in keep:

@@ -58,6 +58,12 @@ if yday and cur['aden_usd_sell'] == yday['aden_usd_sell']:
 cands = [c for c in cands if len(c[1]) <= 48 or c[0]=='bigmove'] or cands
 pick = cands[0] if cands[0][0] == 'bigmove' else next((c for c in cands if c[0] != prev_type), cands[0])
 cur['hook_type'] = pick[0]
+_prev = next((e for e in hist if e['date'] == d['date']), None)
+if _prev:                      # keep what other steps recorded for today (aden_basis, sources, notes)
+    _prev = dict(_prev); _prev.update(cur); cur = _prev
+_rd = d.get('read_dates') or {}   # the read date behind each city's figure, recorded with the day itself
+if _rd.get('sanaa'): cur['sanaa_read_date'] = _rd['sanaa']
+if _rd.get('aden'):  cur['aden_read_date']  = _rd['aden']
 hist = [e for e in hist if e['date'] != d['date']] + [cur]
 hist.sort(key=lambda e: e['date'])
 json.dump(hist[-800:], open(hp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

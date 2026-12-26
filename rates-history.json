@@ -437,7 +437,9 @@
   "aden_basis": "stale-market",
   "aden_source": "آخر قراءة متحققة: متوسط خمسة مصادر ١٥ ديسمبر",
   "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_read_date": "2026-12-17",
+  "aden_read_date": "2026-12-15"
  },
  {
   "date": "2026-12-18",
@@ -463,7 +465,8 @@
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
   "sanaa_basis": "unverified",
   "sanaa_read_date": "2026-12-17",
-  "sanaa_note": "قراءة ١٨ ديسمبر غير مُثبتة — الرقم من آخر قراءة مُثبتة (١٧ ديسمبر)"
+  "sanaa_note": "قراءة ١٨ ديسمبر غير مُثبتة — الرقم من آخر قراءة مُثبتة (١٧ ديسمبر)",
+  "aden_read_date": "2026-12-15"
  },
  {
   "date": "2026-12-19",
@@ -513,7 +516,9 @@
   "source_line": "(بيانات السوق 09:45 صباحاً)",
   "aden_basis": "market",
   "aden_source": "متوسط ثلاثة مصادر مؤرخة ٢٠ ديسمبر للدولار: عدن تايم ١٥٥٨/١٥٧٣ (٠٩:٤٥)، اليمن الغد ١٥٦٨/١٥٧٩، المشهد اليمني ١٥٥٦/١٥٧٧.",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_read_date": "2026-12-19",
+  "aden_read_date": "2026-12-20"
  },
  {
   "date": "2026-12-21",
@@ -539,7 +544,8 @@
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
   "sanaa_basis": "unverified",
   "sanaa_read_date": "2026-12-19",
-  "sanaa_note": "لا قراءة مؤرخة اليوم: مصدران فقط (المشهد ٥٣٢/٥٣٥، اليمن الغد ٥٣٠/٥٣٣)؛ الرقم من ١٩ ديسمبر"
+  "sanaa_note": "لا قراءة مؤرخة اليوم: مصدران فقط (المشهد ٥٣٢/٥٣٥، اليمن الغد ٥٣٠/٥٣٣)؛ الرقم من ١٩ ديسمبر",
+  "aden_read_date": "2026-12-20"
  },
  {
   "date": "2026-12-22",
@@ -562,7 +568,9 @@
   "aden_basis": "stale-market",
   "aden_source": "آخر قراءة متحققة ٢٠ ديسمبر (متوسط ثلاثة مصادر ذلك اليوم)",
   "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_read_date": "2026-12-19",
+  "aden_read_date": "2026-12-20"
  },
  {
   "date": "2026-12-23",
@@ -584,7 +592,9 @@
   "source_line": "(بيانات السوق 10:55 صباحاً)",
   "aden_basis": "market",
   "aden_source": "متوسط ثلاثة مصادر مؤرخة ٢٣ ديسمبر (المشهد، تهامة، منبر عدن)",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_read_date": "2026-12-23",
+  "aden_read_date": "2026-12-23"
  },
  {
   "date": "2026-12-24",
@@ -607,7 +617,9 @@
   "aden_basis": "stale-market",
   "aden_source": "آخر قراءة متحققة ٢٣ ديسمبر (متوسط ثلاثة مصادر ذلك اليوم)",
   "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_read_date": "2026-12-23",
+  "aden_read_date": "2026-12-23"
  },
  {
   "date": "2026-12-25",
@@ -630,7 +642,9 @@
   "aden_basis": "stale-market",
   "aden_source": "آخر قراءة متحققة ٢٣ ديسمبر (متوسط ثلاثة مصادر ذلك اليوم)",
   "aden_note": "لم تنشر مصادر السوق قراءة اليوم؛ الرقم منشور مع تاريخه في الكابشن",
-  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
+  "sanaa_read_date": "2026-12-23",
+  "aden_read_date": "2026-12-23"
  },
  {
   "date": "2026-12-26",
@@ -654,6 +668,7 @@
   "aden_source": "متوسط أربعة مصادر مؤرخة ٢٦ ديسمبر: المشهد ١٥٥٦/١٥٧٧، عدن تايم ١٥٥٨/١٥٧٣، بقش ١٥٦٨/١٥٧٩، منبر عدن ١٥٥٥/١٥٧٥",
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json",
   "sanaa_basis": "market",
-  "sanaa_read_date": "2026-12-26"
+  "sanaa_read_date": "2026-12-26",
+  "aden_read_date": "2026-12-26"
  }
 ]
