@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "rules": {
   "version": "2026-12-19",
   "decided_by": "الوالد (المشرف) ١٩ ديسمبر ١٦:١٩",
@@ -1401,6 +1401,86 @@
    "verified_me": true,
    "note": "نص صريح بشراء/بيع لكل مدينة (عدن وحضرموت متطابقتان)",
    "check_route": "https://manbaraden.com/rss ثم /posts/52088"
+  },
+  {
+   "date": "2026-12-28",
+   "source": "برس بي (لوحة الكريمي)",
+   "url": "https://pressbee.net/rate",
+   "stamp": "HTTP 500",
+   "usd_buy": null,
+   "usd_sell": null,
+   "group": "kuraimi",
+   "included_in_average": false,
+   "verified_me": true,
+   "note": "لوحة الكريمي للتذييل فقط ولم تُقرأ",
+   "check_route": "https://pressbee.net/rate"
+  },
+  {
+   "date": "2026-12-28",
+   "source": "المشهد اليمني",
+   "url": "https://www.almashhad.news/feed",
+   "stamp": "لا مقال صرف بتاريخ ٢٨ ديسمبر حتى ١١:٠٣ (٢٥ خبراً اليوم بلا واحد صرفي)",
+   "usd_buy": null,
+   "usd_sell": null,
+   "group": "market",
+   "included_in_average": false,
+   "verified_me": true,
+   "note": "أول يوم لا ينشر فيه مقال الصرف الصباحي",
+   "check_route": "https://www.almashhad.news/feed"
+  },
+  {
+   "date": "2026-12-28",
+   "source": "بقش",
+   "url": "https://boqash.com/",
+   "stamp": "جدول الأسعار ما زال مؤرخ ٢٠٢٦-١٢-٢٧ حتى ١١:٠٣",
+   "usd_buy": null,
+   "usd_sell": null,
+   "group": "market",
+   "included_in_average": false,
+   "verified_me": true,
+   "note": "لم يتحدث إلى اليوم",
+   "check_route": "https://boqash.com/"
+  },
+  {
+   "date": "2026-12-28",
+   "source": "تهامة 24",
+   "url": "https://tihama24.com/local",
+   "stamp": "صفحتها المحلية متقطعة: ترجع قالباً فارغاً (~٥ كيلوبايت) وأحياناً ٧٢ كيلوبايت؛ لا مقال صرف بتاريخ ٢٨ ديسمبر",
+   "usd_buy": null,
+   "usd_sell": null,
+   "group": "market",
+   "included_in_average": false,
+   "verified_me": true,
+   "note": "الموقع غير مستقر اليوم",
+   "check_route": "https://tihama24.com/local"
+  },
+  {
+   "date": "2026-12-28",
+   "source": "عدن تايم",
+   "url": "https://www.aden-tm.net/news/381494",
+   "stamp": "نشرة صباح الاثنين ٢٨ ديسمبر ٢٠٢٦ — ٠٩:٤٥ ص بتوقيت عدن (نص)",
+   "usd_buy": 1558,
+   "usd_sell": 1573,
+   "sar_buy": 410,
+   "sar_sell": 413,
+   "group": "market",
+   "included_in_average": true,
+   "verified_me": true,
+   "note": "ترتيبها «بيع : شراء» (١٥٧٣ : ١٥٥٨) فقُلِب. صنعاء عندها ٥٢٢ : ٥٢٤ (أدنى ~١٫٩٪ من المعتاد) فأُبعدت كشاذ أساس كما في الأيام السابقة",
+   "check_route": "https://www.aden-tm.net/sec/8 ثم /news/381494"
+  },
+  {
+   "date": "2026-12-28",
+   "source": "منبر عدن",
+   "url": "https://manbaraden.com/rss",
+   "stamp": "لا لوحة صرف بتاريخ ٢٨ ديسمبر حتى ١١:٠٣ (أحدث المنشورات ٠٩:١٤ و١٠:٣٣ و١٠:٥٧ وكلها غير صرفية)",
+   "usd_buy": null,
+   "usd_sell": null,
+   "group": "market",
+   "included_in_average": false,
+   "verified_me": true,
+   "note": "لم ينشر لوحة اليوم",
+   "check_route": "https://manbaraden.com/rss"
   }
  ]
 }
