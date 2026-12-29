@@ -75,6 +75,10 @@ ul.days{list-style:none;display:grid;gap:10px}
 ul.days li{background:linear-gradient(180deg,var(--navy2),var(--navy3));border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 ul.days .d{font-family:var(--fh);font-size:16px;display:block;margin-bottom:4px}
 ul.days .n{font-size:13px;color:var(--muted)}
+.moves{background:rgba(20,176,79,.07);border:1px solid rgba(20,176,79,.22);border-radius:14px;
+padding:14px 16px;margin:0 0 14px;font-size:14.5px;color:#dbe7f7}
+.moves h2{font-family:var(--fh);font-size:18px;margin-bottom:8px;color:#fff}
+.moves p{margin:0 0 6px}
 """
 
 def head(title, desc, canon, extra_ld, depth=2):
@@ -139,6 +143,58 @@ def status(e, city):
     if city == 'aden' and e.get('hook_type') == 'stale_aden':
         return 'stale', (e.get('aden_source') or e.get('aden_note') or 'آخر قراءة متحققة')
     return 'current', ''
+
+
+def _age_words(n):
+    return {0: 'نفس اليوم', 1: 'يوم واحد', 2: 'يومان'}.get(n, f'{ar_digits(n)} أيام')
+
+
+def basis_sentences(e):
+    """How old each city's reading is on that day, in words. Two days can carry the same
+    figures and the same source note, so this is often the only thing that differs."""
+    out = []
+    for city, label in (('aden', 'عدن'), ('sanaa', 'صنعاء')):
+        rd = e.get(city + '_read_date')
+        if rd and rd != e['date']:
+            delta = (datetime.date.fromisoformat(e['date']) - datetime.date.fromisoformat(rd)).days
+            out.append(f'قراءة {label} تعود إلى {ar_digits(date_ar(datetime.date.fromisoformat(rd)))}، '
+                       f'أي بفارق {_age_words(delta)} عن هذا اليوم.')
+        else:
+            out.append(f'قراءة {label} مؤرخة لهذا اليوم نفسه.')
+    return out
+
+
+def moves(rows, i):
+    """Two to four sentences about THIS day, from the record only: what the figures were
+    the day before, whether the read basis changed, and the recorded read time.
+    No direction words: a changed basis is not a market move, and saying "rose" would lie."""
+    e = rows[i]
+    older = rows[i + 1] if i + 1 < len(rows) else None
+    if not older:
+        return ['لا يوم سابق في الأرشيف تُقارن به أرقام هذا اليوم، فهذه أقدم صفحة فيه.']
+
+    def line(label, key, basis_key=None):
+        a, b = older.get(key), e.get(key)
+        if a is None or b is None:
+            return None
+        if float(a) == float(b):
+            return f'{label}: بلا تغيير عن اليوم السابق، {num(b)}.'
+        s = f'{label}: {num(a)} في اليوم السابق، ثم {num(b)} في هذا اليوم.'
+        if basis_key and e.get(basis_key) != older.get(basis_key):
+            s += ' وتغيّر أساس القراءة بين اليومين، فلا يُقرأ الفرق كحركة سوق.'
+        return s
+
+    out = [x for x in (
+        line('الدولار في عدن', 'aden_usd_sell', 'aden_basis'),
+        line('الدولار في صنعاء', 'sanaa_usd_sell'),
+        line('ذهب عيار 21 في عدن', 'gold21_aden'),
+        line('ذهب عيار 21 في صنعاء', 'gold21_sanaa'),
+    ) if x]
+    rt = str(e.get('read_time') or '').strip()
+    if re.match(r'^\d{1,2}:\d{2}$', rt):
+        out.append(f'وقت القراءة المسجّل في نشرة ذلك اليوم: {ar_digits(rt)}.')
+    out.extend(basis_sentences(e))
+    return out
 
 
 def page(rows, i):
@@ -214,6 +270,8 @@ def page(rows, i):
 <div class="row"><span class="k">عيار 21 — عدن</span><span class="v">{num(e['gold21_aden'])}<small>ريال/جرام</small></span></div>
 <div class="row"><span class="k">عيار 18 — صنعاء</span><span class="v">{num(e.get('gold18_sanaa'))}<small>ريال/جرام</small></span></div>
 <div class="row"><span class="k">عيار 18 — عدن</span><span class="v">{num(e.get('gold18_aden'))}<small>ريال/جرام</small></span></div></section>""")
+    out.append('<section class="moves"><h2>ما تغيّر عن اليوم السابق</h2>'
+               + ''.join(f'<p>{H.escape(s)}</p>' for s in moves(rows, i)) + '</section>')
     src = e.get('source_line') or ''
     basis = e.get('aden_source') or ''
     out.append(f'<p class="src">الأساس المسجّل لذلك اليوم: {H.escape(basis)}{(" · " + H.escape(src)) if src else ""}</p>')
