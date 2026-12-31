@@ -768,5 +768,29 @@
   "aden_basis": "market",
   "aden_source": "متوسط أربعة مصادر مؤرخة ٣٠ ديسمبر: المشهد ١٥٥٦/١٥٧٧، تهامة ١٥٥٨/١٥٨٢، عدن تايم ١٥٥٨/١٥٧٣، منبر عدن ١٥٥٥/١٥٧٥",
   "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
+ },
+ {
+  "date": "2026-12-31",
+  "aden_usd_sell": 1575,
+  "sanaa_usd_sell": 534,
+  "gold21_sanaa": 53500,
+  "gold21_aden": 157700,
+  "aden_sar_sell": 413.5,
+  "sanaa_sar_sell": 140.4,
+  "hook_type": "day",
+  "sanaa_read_date": "2026-12-30",
+  "aden_read_date": "2026-12-31",
+  "aden_usd_buy": 1556,
+  "sanaa_usd_buy": 532,
+  "aden_sar_buy": 410,
+  "sanaa_sar_buy": 139.7,
+  "gold18_aden": 135200,
+  "gold18_sanaa": 45800,
+  "oz_usd": 3560,
+  "read_time": "10:56",
+  "source_line": "(بيانات السوق 10:56 صباحاً)",
+  "aden_basis": "market",
+  "aden_source": "متوسط ثلاثة مصادر مؤرخة ٣١ ديسمبر: المشهد ١٥٥٦/١٥٧٧، عدن تايم ١٥٥٨/١٥٧٣، منبر عدن ١٥٥٥/١٥٧٥",
+  "aden_source_url": "https://github.com/riyalkum/riyalkum.github.io/blob/main/market-sources.json"
  }
 ]
