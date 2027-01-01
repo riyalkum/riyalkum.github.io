@@ -32,13 +32,43 @@
 # Only what a visitor needs stays public. Build scripts, state files, templates,
 # the lab's card code and the source tables answer 404.
 [[redirects]]
-  from = "/*.py"
+  from = "/backfill_read_dates.py"
   to = "/404.html"
   status = 404
   force = true
 
 [[redirects]]
-  from = "/*.md"
+  from = "/build_archive.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/engine_data.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/hook.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/update_site.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CARD-TEMPLATE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.md"
   to = "/404.html"
   status = 404
   force = true
