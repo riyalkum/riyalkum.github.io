@@ -1,0 +1,24 @@
+# Riyalkum — deploy config (headers only; build/publish settings stay as they are in the UI).
+# Why: on 1 Jan 2027 a visitor was served a cached copy of the home page from 30 November
+# while rates.json and the archive were current. HTML is the one file that must never be
+# cached: it carries the date pill and the figures. Everything else keeps normal caching.
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
+
+[[headers]]
+  for = "/rates.json"
+  [headers.values]
+    Cache-Control = "no-cache, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/rates-history.json"
+  [headers.values]
+    Cache-Control = "no-cache, max-age=0, must-revalidate"
