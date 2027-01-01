@@ -146,7 +146,7 @@ def status(e, city):
 
 
 def _age_words(n):
-    return {0: 'نفس اليوم', 1: 'يوم واحد', 2: 'يومان'}.get(n, f'{ar_digits(n)} أيام')
+    return {0: 'نفس اليوم', 1: 'يوم واحد', 2: 'يومين'}.get(n, f'{ar_digits(n)} أيام')
 
 
 def basis_sentences(e):
@@ -252,7 +252,8 @@ def page(rows, i):
         bits = []
         if stale_a: bits.append('عدن: ' + det_a)
         if stale_s: bits.append('صنعاء: ' + det_s)
-        out.append(f'<div class="warn">⚠️ ليست كل الأرقام قراءة يوم {dd}. {" · ".join(H.escape(b) for b in bits)}.</div>')
+        _why = ' ولم يبلغ يومها نصاب ثلاثة مصادر متقاربة، فنُشرت آخر قراءة متحققة بتاريخها.'
+        out.append(f'<div class="warn">⚠️ ليست كل الأرقام قراءة يوم {dd}. {" · ".join(H.escape(b) for b in bits)}.{_why}</div>')
     for city, nm, b, s, sb, ss in (
             ('sanaa', '🏙️ صنعاء', s_usd_b, s_usd_s, s_sar_b, s_sar_s),
             ('aden', '🌊 عدن', a_usd_b, a_usd_s, a_sar_b, a_sar_s)):
