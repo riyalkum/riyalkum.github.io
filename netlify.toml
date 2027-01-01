@@ -35,43 +35,52 @@
   from = "/*.py"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/*.md"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/netlify.toml"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/market-sources.json"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/aden-market-history.json"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/card/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/templates/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/tools/*"
   to = "/404.html"
   status = 404
+  force = true
 
 [[redirects]]
   from = "/content/*"
   to = "/404.html"
   status = 404
+  force = true
