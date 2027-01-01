@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "rules": {
   "version": "2026-12-19",
   "decided_by": "الوالد (المشرف) ١٩ ديسمبر ١٦:١٩",
@@ -1851,6 +1851,57 @@
    "verified_me": true,
    "note": "لوحة صرف بتاريخ اليوم",
    "check_route": "https://manbaraden.com/ ثم /posts/52201"
+  },
+  {
+   "date": "2027-01-01",
+   "source": "بقش",
+   "url": "https://boqash.com/",
+   "stamp": "HTTP 403 لكل محاولة اليوم",
+   "usd_buy": null,
+   "usd_sell": null,
+   "group": "market",
+   "included_in_average": false,
+   "verified_me": true,
+   "note": "محجوب",
+   "check_route": "https://boqash.com/"
+  },
+  {
+   "date": "2027-01-01",
+   "source": "عدن تايم",
+   "url": "https://www.aden-tm.net/news/381765",
+   "stamp": "الجمعة ٠١ يناير ٢٠٢٧ - ٠٩:٤٥ ص بتوقيت عدن",
+   "usd_buy": 1558,
+   "usd_sell": 1573,
+   "sar_buy": 410,
+   "sar_sell": 413,
+   "sanaa_usd_buy": 522,
+   "sanaa_usd_sell": 524,
+   "sanaa_sar_buy": 138.5,
+   "sanaa_sar_sell": 139,
+   "group": "market",
+   "included_in_average": true,
+   "verified_me": true,
+   "note": "حضرموت مطابقة لعدن؛ صنعاء مستبعدة من أساس صنعاء (سياسة)",
+   "check_route": "https://www.aden-tm.net/sec/8 ثم /news/381765"
+  },
+  {
+   "date": "2027-01-01",
+   "source": "منبر عدن",
+   "url": "https://manbaraden.com/posts/52231",
+   "stamp": "الجمعة ٠١ يناير ٢٠٢٧ الساعة ٠٩:٣٥ صباحاً",
+   "usd_buy": 1555,
+   "usd_sell": 1575,
+   "sar_buy": 410,
+   "sar_sell": 414,
+   "sanaa_usd_buy": 530,
+   "sanaa_usd_sell": 533,
+   "sanaa_sar_buy": 139.5,
+   "sanaa_sar_sell": 140.21,
+   "group": "market",
+   "included_in_average": true,
+   "verified_me": true,
+   "note": "مقال صرف مؤرخ اليوم؛ حضرموت مطابقة لعدن",
+   "check_route": "https://manbaraden.com/ ثم /posts/52231"
   }
  ]
 }
