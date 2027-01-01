@@ -29,6 +29,15 @@
   [headers.values]
     Cache-Control = "no-store, max-age=0"
 
+# The bare root is served through a rewrite to /index.html instead of as its own
+# static object: an old edge object keyed to "/" was still reaching visitors on
+# 1 Jan 2027 after several deploys, and a rewrite takes "/" out of that cache slot.
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+  force = true
+
 # Only what a visitor needs stays public. Build scripts, state files, templates,
 # the lab's card code and the source tables answer 404.
 [[redirects]]
