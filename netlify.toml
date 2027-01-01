@@ -28,3 +28,50 @@
   for = "/archive/*"
   [headers.values]
     Cache-Control = "no-store, max-age=0"
+
+# Only what a visitor needs stays public. Build scripts, state files, templates,
+# the lab's card code and the source tables answer 404.
+[[redirects]]
+  from = "/*.py"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/*.md"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/market-sources.json"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/aden-market-history.json"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/card/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/templates/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/content/*"
+  to = "/404.html"
+  status = 404
