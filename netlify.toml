@@ -22,3 +22,9 @@
   for = "/rates-history.json"
   [headers.values]
     Cache-Control = "no-cache, max-age=0, must-revalidate"
+
+# The archive is the same promise: a day page must never be served from an old copy.
+[[headers]]
+  for = "/archive/*"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
