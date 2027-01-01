@@ -9,7 +9,7 @@ Safe to run repeatedly; rewrites archive/ and sitemap.xml in place.
 import json, html as H, pathlib, datetime, re
 
 ROOT = pathlib.Path(__file__).parent
-SITE = 'https://riyalkum.github.io'
+SITE = 'https://riyalkum.netlify.app'
 SKIP_BASES = {'mixed-source', 'kuraimi'}
 DAYS = ['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']
 MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']

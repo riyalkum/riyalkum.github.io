@@ -105,9 +105,9 @@ def _indexnow_ping():
         import json as _json, urllib.request as _ur
         _k = "098c5ce0c2cf5b0e806ea492dc1bf523"
         _locs = re.findall(r'<loc>([^<]+)</loc>', (root/'sitemap.xml').read_text(encoding='utf-8'))
-        _body = _json.dumps({"host": "riyalkum.github.io", "key": _k,
-            "keyLocation": "https://riyalkum.github.io/" + _k + ".txt",
-            "urlList": _locs[:10000] or ["https://riyalkum.github.io/"]}).encode()
+        _body = _json.dumps({"host": "riyalkum.netlify.app", "key": _k,
+            "keyLocation": "https://riyalkum.netlify.app/" + _k + ".txt",
+            "urlList": _locs[:10000] or ["https://riyalkum.netlify.app/"]}).encode()
         _ur.urlopen(_ur.Request("https://api.indexnow.org/indexnow", data=_body,
             headers={"Content-Type": "application/json; charset=utf-8"}, method="POST"),
             timeout=5).read()
